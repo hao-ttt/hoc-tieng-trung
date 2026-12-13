@@ -1,0 +1,38 @@
+CÀI APP "HỌC TIẾNG TRUNG" LÊN ĐIỆN THOẠI
+==========================================
+
+Gói này gồm:
+  index.html               app
+  manifest.webmanifest     thông tin app (tên, biểu tượng)
+  sw.js                    giúp app chạy khi không có mạng
+  icon-*.png, apple-touch-icon.png   biểu tượng
+
+BƯỚC 1. Đưa app lên mạng bằng GitHub Pages (miễn phí, làm trên máy tính dễ nhất)
+  1. Vào github.com, tạo tài khoản (nếu chưa có).
+  2. Bấm dấu + góc trên phải -> "New repository".
+     Đặt tên, ví dụ: hoc-tieng-trung. Chọn "Public". Bấm "Create repository".
+  3. Bấm "uploading an existing file".
+     Giải nén file zip, rồi KÉO CÁC FILE BÊN TRONG vào trang (không kéo cả thư mục).
+     Bấm "Commit changes".
+  4. Vào "Settings" -> "Pages".
+     Ở "Source" chọn "Deploy from a branch", ở "Branch" chọn "main" và "/ (root)", bấm "Save".
+  5. Chờ vài phút. Địa chỉ app sẽ có dạng:
+     https://TEN-TAI-KHOAN.github.io/hoc-tieng-trung/
+
+BƯỚC 2. Cài lên điện thoại
+  iPhone:  mở địa chỉ trên bằng Safari -> nút Chia sẻ -> "Thêm vào MH chính".
+  Android: mở bằng Chrome -> menu ⋮ -> "Cài đặt ứng dụng" (hoặc "Thêm vào màn hình chính").
+  Sau đó mở app từ biểu tượng chữ 学 màu đỏ. Lần đầu cần có mạng; về sau dùng được khi mất mạng.
+
+BƯỚC 3. Chuyển tiến độ từ bản trên Claude sang app
+  Trên bản Claude: tab Hôm nay -> "Sao chép mã sao lưu".
+  Trên app điện thoại: tab Hôm nay -> dán mã vào "Khôi phục từ mã" -> "Khôi phục" -> "Xác nhận khôi phục".
+
+KHI CÓ BẢN CẬP NHẬT
+  Vào trang repository trên GitHub -> "Add file" -> "Upload files" -> kéo file index.html mới vào -> "Commit changes".
+  Mở app khi có mạng là app tự lấy bản mới (có thể cần mở lại app 1–2 lần).
+
+LƯU Ý
+  - Phần "đọc to cho máy chấm" chỉ chạy trong Claude. Trong app này, Luyện phát âm là nghe mẫu rồi tự đọc theo.
+  - Repository "Public" nghĩa là ai có địa chỉ cũng mở được app, nhưng tiến độ học chỉ lưu trên máy của bạn.
+  - Tiến độ của app và của bản trên Claude là riêng. Thỉnh thoảng hãy sao lưu mã để không mất dữ liệu.
