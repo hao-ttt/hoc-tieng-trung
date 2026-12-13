@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Học tiếng Trung</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c8231b">
@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Học Trung">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +20,7 @@
 :root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .hz{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
@@ -28,7 +29,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 input,select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 mark{background:var(--gold);color:#1c1412;border-radius:4px;padding:0 2px}
-header{position:relative;overflow:hidden}header .wrap{position:relative;z-index:1}
+header{position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}header .wrap{position:relative;z-index:1}
 header::after{content:var(--wm,"学");position:absolute;right:-12px;top:-34px;font:700 190px/1 "Noto Serif SC",serif;color:#fff;opacity:.13;pointer-events:none}
 body::before{content:var(--wm,"学");position:fixed;right:-4vw;bottom:-8vh;font:700 min(62vw,540px)/1 "Noto Serif SC",serif;color:var(--red);opacity:.06;pointer-events:none;z-index:-1}
 .thb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px}
@@ -42,11 +43,14 @@ body::before{content:var(--wm,"学");position:fixed;right:-4vw;bottom:-8vh;font:
 ["Hoa đào","桃","#be185d","#f472b6","#be185d","#4a1030","#fdf2f7","#1e1218"],
 ["Trúc xanh","竹","#3f7d20","#7fc65a","#2f6b1f","#16300f","#f2f8ee","#131a10"],
 ["Khoai môn","芋","#7b4f9e","#c9a3e6","#7d55a0","#3a2450","#f6f1fa","#1b1522"]];
-const set=i=>{const t=TH[i],r=document.documentElement.style;r.setProperty("--red",`light-dark(${t[2]},${t[3]})`);r.setProperty("--redbg",`light-dark(${t[4]},${t[5]})`);r.setProperty("--soft",`light-dark(${t[6]},${t[7]})`);r.setProperty("--btn",`light-dark(${t[2]},${t[4]})`);r.setProperty("--wm",`"${t[1]}"`);window.thIdx=i;window.thName=t[0];try{localStorage.setItem("htt-theme",i)}catch(e){}};
+const set=i=>{setTimeout(()=>window.syncBar&&window.syncBar(),0);const t=TH[i],r=document.documentElement.style;r.setProperty("--red",`light-dark(${t[2]},${t[3]})`);r.setProperty("--redbg",`light-dark(${t[4]},${t[5]})`);r.setProperty("--soft",`light-dark(${t[6]},${t[7]})`);r.setProperty("--btn",`light-dark(${t[2]},${t[4]})`);r.setProperty("--wm",`"${t[1]}"`);window.thIdx=i;window.thName=t[0];try{localStorage.setItem("htt-theme",i)}catch(e){}};
 let last=-1;try{last=+(localStorage.getItem("htt-theme")??-1)}catch(e){}
 let i;do{i=Math.floor(Math.random()*TH.length)}while(i===last&&TH.length>1);set(i);
 window.nextTheme=()=>{set((window.thIdx+1)%TH.length);return window.thName};
-const MODES=["auto","light","dark"];window.setMode=m=>{if(!MODES.includes(m))m="auto";const d=document.documentElement;if(m==="auto")delete d.dataset.mode;else d.dataset.mode=m;window.curMode=m;try{localStorage.setItem("htt-mode",m)}catch(e){}};
+window.syncBar=()=>{try{const m=document.querySelector('meta[name="theme-color"]'),h=document.querySelector("header");if(m&&h)m.setAttribute("content",getComputedStyle(h).backgroundColor)}catch(e){}};
+document.addEventListener("DOMContentLoaded",()=>window.syncBar());
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>setTimeout(window.syncBar,50))}catch(e){}
+const MODES=["auto","light","dark"];window.setMode=m=>{setTimeout(()=>window.syncBar&&window.syncBar(),0);if(!MODES.includes(m))m="auto";const d=document.documentElement;if(m==="auto")delete d.dataset.mode;else d.dataset.mode=m;window.curMode=m;try{localStorage.setItem("htt-mode",m)}catch(e){}};
 let md="auto";try{md=localStorage.getItem("htt-mode")||"auto"}catch(e){}window.setMode(md);
 window.nextMode=()=>{window.setMode(MODES[(MODES.indexOf(window.curMode)+1)%3]);return window.curMode};}
 </script>
@@ -89,7 +93,7 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--red);opacity:1}
 </header>
 
 <style>
-main.wrap{padding-block:20px 48px}
+main.wrap{padding-block:20px calc(48px + env(safe-area-inset-bottom,0px))}
 section[hidden]{display:none}
 .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .modes button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn);font-weight:600}
@@ -141,14 +145,15 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
 </style>
 <section id="v-hn" hidden>
   <div class="hn">
-    <div class="hnTop"><div><h2>Hôm nay học gì?</h2><p class="pyi" id="hnSub" style="margin:4px 0 0"></p></div><div class="streak"><b id="hnStreak">0</b><span>ngày học liên tiếp</span></div></div>
+    <div class="hnTop"><div><h2>Hôm nay học gì?</h2><p class="pyi" id="hnSub" style="margin:4px 0 0"></p></div><div class="streak"><b id="hnStreak">0</b><span>ngày liên tiếp</span></div></div>
     <div class="tasks" id="hnTasks"></div>
-    <p class="note" id="hnSum" style="margin-top:8px"></p>
+    <p class="note dt" id="hnSum" style="margin-top:8px"></p>
     <div id="hnDone"></div>
     <div class="hnStats" id="hnStats"></div>
     <div class="so" id="hnBk">
       <h2>Sao lưu tiến độ</h2>
-      <p class="pyi" style="margin:0">Tiến độ chỉ lưu trong trình duyệt này. Hãy sao chép mã sao lưu và cất ở nơi an toàn (ghi chú, tin nhắn gửi chính mình). Dán mã vào app trên máy khác để chuyển tiến độ sang.</p>
+      <p class="pyi mb" style="margin:0">Sao chép mã để cất giữ hoặc chuyển tiến độ sang máy khác.</p>
+      <p class="pyi dt" style="margin:0">Tiến độ chỉ lưu trong trình duyệt này. Hãy sao chép mã sao lưu và cất ở nơi an toàn (ghi chú, tin nhắn gửi chính mình). Dán mã vào app trên máy khác để chuyển tiến độ sang.</p>
       <div class="ctl"><button id="bkCopy" class="ok">Sao chép mã sao lưu</button><button id="bkShow">Hiện mã</button></div>
       <textarea id="bkOut" readonly hidden rows="4" aria-label="Mã sao lưu"></textarea>
       <h3>Khôi phục từ mã</h3>
@@ -158,7 +163,8 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
     </div>
     <div class="so" id="rsBox">
       <h2>Học lại từ đầu</h2>
-      <p class="pyi" style="margin:0">Xóa toàn bộ tiến độ: lịch ôn, từ đã học, từ đã thuộc, tiến độ ngữ pháp, kỷ lục trò chơi và chuỗi ngày học. Cài đặt (số từ mới mỗi ngày, giao diện, màu nền) được giữ lại.</p>
+      <p class="pyi mb" style="margin:0">Xóa toàn bộ tiến độ, giữ lại cài đặt.</p>
+      <p class="pyi dt" style="margin:0">Xóa toàn bộ tiến độ: lịch ôn, từ đã học, từ đã thuộc, tiến độ ngữ pháp, kỷ lục trò chơi và chuỗi ngày học. Cài đặt (số từ mới mỗi ngày, giao diện, màu nền) được giữ lại.</p>
       <div class="ctl"><button id="rsBtn">Xóa tiến độ và học lại từ đầu</button></div>
       <div id="rsAsk" hidden style="margin-top:12px;background:var(--card);border:2px solid var(--btn);border-radius:14px;padding:12px 14px">
         <p style="margin:0 0 6px;font-weight:600" id="rsTxt"></p>
@@ -181,13 +187,13 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
       </div>
     </div>
     <aside class="side">
-      <h2>Xem lại thẻ từ</h2>
-      <p>Lật thẻ để xem lại từ theo chủ đề. Việc học từ mới và ôn từ đến hạn được làm bằng bài tập ở tab Hôm nay và Kiểm tra.</p>
+      <h2 class="dt">Xem lại thẻ từ</h2>
+      <p class="dt">Lật thẻ để xem lại từ theo chủ đề. Việc học từ mới và ôn từ đến hạn được làm bằng bài tập ở tab Hôm nay và Kiểm tra.</p>
       <label><input type="checkbox" id="hideKnown"> Ẩn từ đã thuộc</label>
       <label><input type="checkbox" id="viFirst"> Hiện nghĩa tiếng Việt trước</label>
       <label><input type="checkbox" id="autoSay"> Tự đọc khi chuyển thẻ</label>
       <button id="shuffle" style="width:100%;margin-top:8px">Xáo trộn thẻ</button>
-      <p class="note">Phím tắt: <kbd>Space</kbd> lật · <kbd>←</kbd> <kbd>→</kbd> chuyển · <kbd>S</kbd> nghe</p>
+      <p class="note dt">Phím tắt: <kbd>Space</kbd> lật · <kbd>←</kbd> <kbd>→</kbd> chuyển · <kbd>S</kbd> nghe</p>
       <p class="note" id="voiceNote"></p>
     </aside>
   </div>
@@ -226,8 +232,8 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
       <button data-m="hz2py" aria-pressed="false">Chữ Hán → Pinyin</button>
       <button data-m="type" aria-pressed="false">Gõ pinyin</button>
     </div>
-    <div class="note" id="qbest" style="margin:-4px 0 12px"></div>
-    <div id="mcRow" hidden style="background:var(--soft);border-radius:14px;padding:8px 14px;margin:-4px 0 14px;font-size:14px"><label class="tlab" style="flex-wrap:wrap;min-height:40px">Trắc nghiệm đúng <select id="mcN" style="min-height:36px;padding:2px 8px"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> lần thì từ được tính là hoàn thành</label><div class="note" style="margin:0 0 4px">Gõ pinyin đúng 1 lần là hoàn thành ngay. Làm sai thì đếm lại từ đầu.</div><label class="tlab" style="min-height:40px">Số từ mới mỗi ngày <select id="newMax" style="min-height:36px;padding:2px 8px"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label></div>
+    <div class="note dt" id="qbest" style="margin:-4px 0 12px"></div>
+    <div id="mcRow" hidden style="background:var(--soft);border-radius:14px;padding:8px 14px;margin:-4px 0 14px;font-size:14px"><label class="tlab" style="flex-wrap:wrap;min-height:40px">Trắc nghiệm đúng <select id="mcN" style="min-height:36px;padding:2px 8px"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> lần thì từ được tính là hoàn thành</label><div class="note dt" style="margin:0 0 4px">Gõ pinyin đúng 1 lần là hoàn thành ngay. Làm sai thì đếm lại từ đầu.</div><label class="tlab" style="min-height:40px">Số từ mới mỗi ngày <select id="newMax" style="min-height:36px;padding:2px 8px"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label></div>
     <div id="quiz"></div>
   </div>
 </section>
@@ -308,7 +314,7 @@ td .play{min-height:40px;padding:4px 12px}
   </div>
   <div class="so" id="np-go" hidden>
     <h2>Luyện gõ mẫu câu</h2>
-    <p class="pyi">Gõ lại câu tiếng Trung bằng chữ Hán (bộ gõ pinyin) hoặc bằng pinyin có số thanh, ví dụ wo3 shi4 xue2sheng. Dấu câu và dấu cách không bắt buộc.</p>
+    <p class="pyi dt">Gõ lại câu tiếng Trung bằng chữ Hán (bộ gõ pinyin) hoặc bằng pinyin có số thanh, ví dụ wo3 shi4 xue2sheng. Dấu câu và dấu cách không bắt buộc.</p>
     <div class="modes" id="gtM"><button data-m="vi" aria-pressed="true">Dịch Việt → Trung</button><button data-m="ear" aria-pressed="false">Nghe rồi gõ</button></div>
     <div id="gtP"></div>
     <div class="note" id="gtL"></div>
@@ -357,7 +363,7 @@ td .play{min-height:40px;padding:4px 12px}
     <button data-b="do" aria-pressed="false">Đố bộ</button>
     <button data-b="lat" aria-pressed="false">Lật thẻ</button>
   </div>
-  <div id="bt-hoc"><p class="pyi">20 bộ thủ hay gặp nhất trong từ vựng HSK 1. Mỗi bộ gợi ý nghĩa của chữ chứa nó. Bấm vào chữ để nghe.</p><p class="note" style="margin:-8px 0 14px">Các câu “mẹo nhớ” ở đây và trong trò Ghép chữ giúp bạn dễ nhớ; một số là cách hiểu dân gian, không phải nguồn gốc thật của chữ.</p><div class="rcs" id="rcs"></div></div>
+  <div id="bt-hoc"><p class="pyi dt">20 bộ thủ hay gặp nhất trong từ vựng HSK 1. Mỗi bộ gợi ý nghĩa của chữ chứa nó. Bấm vào chữ để nghe.</p><p class="note dt" style="margin:-8px 0 14px">Các câu “mẹo nhớ” ở đây và trong trò Ghép chữ giúp bạn dễ nhớ; một số là cách hiểu dân gian, không phải nguồn gốc thật của chữ.</p><div class="rcs" id="rcs"></div></div>
   <div id="bt-g" class="btg" hidden></div>
 </section>
 
@@ -375,7 +381,7 @@ td .play{min-height:40px;padding:4px 12px}
   <div class="modes" id="pyM"><button data-p="bang" aria-pressed="true">Bảng phát âm</button><button data-p="luyen" aria-pressed="false">Luyện phát âm</button></div>
   <div id="py-bang">
   <h2 class="pyh">Bốn thanh điệu</h2>
-  <p class="pyi">Bấm vào ô để nghe.</p>
+  <p class="pyi dt">Bấm vào ô để nghe.</p>
   <div class="tones" id="tones"></div>
   <div class="tips" style="margin-bottom:32px">
     <h2>Mẹo cho người Việt</h2>
@@ -385,10 +391,10 @@ td .play{min-height:40px;padding:4px 12px}
   </div>
 
   <h2 class="pyh">Thanh mẫu (phụ âm đầu)</h2>
-  <p class="pyi">Tiếng Trung có 21 thanh mẫu. Mỗi ô có chữ ví dụ và cách đọc gần giống âm tiếng Việt nào. Bấm vào ô để nghe chữ ví dụ.</p>
+  <p class="pyi dt">Tiếng Trung có 21 thanh mẫu. Mỗi ô có chữ ví dụ và cách đọc gần giống âm tiếng Việt nào. Bấm vào ô để nghe chữ ví dụ.</p>
   <div class="pyg" id="pyInit"></div>
   <h2 class="pyh">Vận mẫu (vần)</h2>
-  <p class="pyi">Vận mẫu gồm vần đơn, vần kép, vần mũi (có -n, -ng) và vần er.</p>
+  <p class="pyi dt">Vận mẫu gồm vần đơn, vần kép, vần mũi (có -n, -ng) và vần er.</p>
   <div id="pyFin"></div>
   <div class="rules">
     <h3>Quy tắc cần nhớ</h3>
@@ -417,6 +423,14 @@ td .play{min-height:40px;padding:4px 12px}
 </style>
 
 </main>
+<style>/* điện thoại: gọn hơn, ẩn phần giải thích */
+.mb{display:none}
+@media(max-width:600px){.dt{display:none!important}.mb{display:block}
+ header .wrap{gap:8px 14px;padding-block:12px 0}header h1{font-size:22px;gap:10px}header h1 .hz{width:36px;height:36px;font-size:22px;border-radius:9px}
+ header::after{font-size:140px;top:-26px}.stats{gap:14px;margin-inline-start:0;width:100%;justify-content:space-between}.stats b{font-size:19px}.stats div{font-size:12px}
+ .thb{min-height:30px;padding:2px 10px;font-size:12px}main.wrap{padding-block:14px 40px}.modes{gap:6px;margin-bottom:10px}.modes button{min-height:40px;padding:6px 12px;font-size:15px}
+ .qbox{padding:18px 14px}.so{padding:16px 14px}.hnTop{flex-wrap:nowrap;margin-bottom:10px}.hnTop h2{font-size:22px}.task{padding:10px 12px;gap:10px}.task h3{font-size:16px}.task button{padding:6px 12px;min-height:40px}.streak{padding:6px 12px;min-width:0}.streak b{font-size:24px}}
+</style>
 
 <script>
 {
@@ -584,7 +598,7 @@ const checkPy=(w,inp)=>{const a=canon(w.p),b=canon(inp);if(a.L!==b.L)return"sai"
  return a.t.every((x,i)=>{const y=b.t[i],pos=a.P[i],syl=a.L.slice(pos-1,pos+1),nx=a.L[pos+1]||"";
   const flex=(hb&&syl==="bu")||(hy&&syl==="yi"&&nx!=="n");
   return x===y||(x===3&&y===2&&a.t[i+1]===3)||(flex&&[1,2,4].includes(y))})?"dung":"thanh"};
-const NOTE_PY=`<p class="note">Có thể gõ chữ Hán bằng bộ gõ pinyin, hoặc gõ pinyin bằng chữ Latin: gõ số 1–4 sau mỗi âm tiết để ghi thanh (xie4xie, ni3 hao3) hoặc gõ dấu trực tiếp (nǐ hǎo). Chữ ü gõ là v (nv3 = nǚ). Thanh nhẹ có thể bỏ qua, dấu cách không bắt buộc. Biến điệu (ni2 hao3, bu2 shi4) cũng được tính đúng.</p>`;
+const NOTE_PY=`<p class="note dt">Có thể gõ chữ Hán bằng bộ gõ pinyin, hoặc gõ pinyin bằng chữ Latin: gõ số 1–4 sau mỗi âm tiết để ghi thanh (xie4xie, ni3 hao3) hoặc gõ dấu trực tiếp (nǐ hǎo). Chữ ü gõ là v (nv3 = nǚ). Thanh nhẹ có thể bỏ qua, dấu cách không bắt buộc. Biến điệu (ni2 hao3, bu2 shi4) cũng được tính đúng.</p>`;
 const syncNt=()=>document.querySelectorAll(".nt").forEach(x=>x.checked=S.opt.noTone);
 document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList.contains("nt")){S.opt.noTone=e.target.checked;save();syncNt()}});
 const hasHz=s=>/[\u3400-\u9fff\uf900-\ufaff]/.test(s);
@@ -942,11 +956,23 @@ const prPool=()=>W.filter(w=>S.srs[w.h]);
 const toneOpts=w=>{const t=tSeq(w.p),out=new Set([w.p]);let k=0;while(out.size<4&&k<60){k++;out.add(reTone(w.p,t.map(x=>Math.random()<.6?1+Math.floor(Math.random()*4):x)))}return shuffle([...out])};
 let dict=null,dictSt=(window.claude&&window.claude.use)?"pending":"none",pr=null,prHeard="",prBusy=false;
 const prVisible=()=>S.view==="py"&&S.pyM==="luyen";
-try{if(dictSt==="pending")window.claude.use("dictation").then(d=>{dictSt=d?"ok":"none";if(!d){if(prVisible()&&pr&&pr.wait)prStart();return}dict=d;
+/* nhận giọng nói của trình duyệt (Chrome trên Android, Safari trên iPhone) khi không có của Claude */
+const mkSR=()=>{const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return null;let r=null,act=false,P=()=>{},F=()=>{},St=()=>{};
+ return{onPartial:h=>{P=h;return()=>{}},onFinal:h=>{F=h;return()=>{}},onState:h=>{St=h;return()=>{}},active:()=>act,
+  start:o=>new Promise((res,rej)=>{let ok=false;try{r=new SRc();r.lang=(o&&o.language)||"zh-CN";r.interimResults=true;r.continuous=false;r.maxAlternatives=1;r._err=null;
+   r.onstart=()=>{act=true;ok=true;St({state:"listening"});res()};
+   r.onresult=e=>{let fin="",tmp="";for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=t;else tmp+=t}if(tmp)P({text:tmp});if(fin)F({text:fin})};
+   r.onerror=e=>{const m={"not-allowed":"not_granted","service-not-allowed":"unavailable","language-not-supported":"unavailable","no-speech":"stopped","aborted":"stopped"}[e.error]||"upstream_error";r._err=m;if(!ok){act=false;rej({code:m})}};
+   r.onend=()=>{act=false;if(ok)St({state:"idle",reason:r._err||"stopped"})};
+   St({state:"starting"});r.start()}catch(e){rej({code:"unavailable"})}}),
+  stop:()=>{try{if(r&&act)r.stop()}catch(e){}return Promise.resolve()}}};
+const hookDict=d=>{dict=d;dictSt="ok";
  d.onPartial(({text})=>{const e=$("#prHeard");if(e&&text)e.textContent=(prHeard+text).trim()});
  d.onFinal(({text})=>{prHeard+=text;const e=$("#prHeard");if(e)e.textContent=prHeard.trim();d.stop().catch(()=>{})});
- d.onState(({state,reason})=>{const b=$("#prMic");if(b)b.textContent=state==="idle"?"🎤 Bấm rồi đọc to":"● Đang nghe… bấm để dừng";if(state==="idle"&&prBusy){prBusy=false;prJudge(reason)}});
- if(prVisible()&&(!pr||pr.wait||pr.i===0&&!pr.score))prStart()}).catch(()=>{dictSt="none"})}catch(e){dictSt="none"}
+ d.onState(({state,reason})=>{const b=$("#prMic");if(b)b.textContent=state==="idle"?"🎤 Bấm rồi đọc to":"● Đang nghe… bấm để dừng";if(state==="idle"&&prBusy){prBusy=false;prJudge(reason)}})};
+const useBrowserSR=()=>{const d=mkSR();if(d)hookDict(d);else dictSt="none"};
+try{if(dictSt==="pending")window.claude.use("dictation").then(d=>{if(d)hookDict(d);else useBrowserSR();
+ if(prVisible()&&(!pr||pr.wait||pr.i===0&&!pr.score))prStart()}).catch(()=>{useBrowserSR()});else useBrowserSR()}catch(e){useBrowserSR()}
 /* chỉ còn bài nghe mẫu rồi đọc to; không có micro thì nghe mẫu rồi tự đọc theo */
 const prStart=()=>{const el=$("#pr");
  if(dictSt==="pending"){pr={wait:true,items:[],i:0,score:0};el.innerHTML=`<div class="qbox"><p class="gq">Đang kiểm tra micro…</p><p class="note">Nếu chờ lâu, bạn có thể luyện đọc theo mà không cần micro.</p><button id="prNoMic">Luyện đọc theo, không cần micro</button></div>`;$("#prNoMic").onclick=()=>{dictSt="none";prStart()};return}
@@ -962,7 +988,7 @@ const prDraw=()=>{const el=$("#pr");if(!pr||pr.wait)return prStart();
  const it=pr.items[pr.i],w=it.w;it.tries=it.tries||0;
  if(it.k==="repeat"){
   el.innerHTML=`${prHead()}<div class="qbox"><p class="gq">Nghe mẫu rồi đọc to theo 2–3 lần</p><div class="big hz">${esc(w.h)}</div><div style="font-size:24px;font-weight:600">${esc(w.p)}</div><p>${esc(w.v)}</p>
-  <div class="ctl"><button id="prPlay">🔊 Nghe mẫu</button><button class="ok" id="prDone">Đã đọc xong →</button></div><p class="note">Không có micro ở đây nên app không chấm được. Hãy tự so giọng mình với giọng mẫu.</p></div>`;
+  <div class="ctl"><button id="prPlay">🔊 Nghe mẫu</button><button class="ok" id="prDone">Đã đọc xong →</button></div><p class="note dt">Không có micro ở đây nên app không chấm được. Hãy tự so giọng mình với giọng mẫu.</p></div>`;
   $("#prPlay").onclick=()=>say(w.h);say(w.h);$("#prDone").onclick=()=>{markDay();prNext()};return}
  el.innerHTML=`${prHead()}<div class="qbox"><p class="gq">Nghe mẫu rồi đọc to từ này</p><div class="big hz">${esc(w.h)}</div><div style="font-size:24px;font-weight:600">${esc(w.p)}</div><p>${esc(w.v)}</p>
   <div class="ctl"><button id="prPlay">🔊 Nghe mẫu</button><button class="ok" id="prMic">🎤 Bấm rồi đọc to</button></div>
@@ -989,15 +1015,15 @@ const GAMES=[["lat","Lật thẻ"],["san","Săn chữ"],["do","Đố bộ"],["gh
 const drawHn=()=>{const t=today(),dueR=W.filter(w=>isDue(w.h)).length,unseen=W.filter(w=>!S.srs[w.h]).length,nl=Math.min(newLeft(),unseen);
  const gm=GAMES[t%GAMES.length],oldN=oldList().length;
  const T4=[
-  {ok:dueR===0,h:"Ôn từ đến hạn",p:dueR?`Còn ${dueR} từ đến hạn. Ôn 1 vòng bằng trắc nghiệm và gõ pinyin.`:"Không còn từ nào đến hạn ôn hôm nay.",b:"Ôn ngay",go:()=>goQuiz("mix","due")},
-  {ok:nl===0,h:"Học từ mới",p:!unseen?"Bạn đã học hết từ vựng hiện có!":nl?`Đã học ${newUsed()}/${S.opt.newMax} từ mới, còn ${nl} từ. Mỗi từ mới được giới thiệu trước rồi mới làm bài.`:`Đã học đủ ${newUsed()} từ mới hôm nay.`,b:"Học từ mới",go:()=>goQuiz("mix","new")},
-  ...(oldN||S.oldDay===t?[{ok:S.oldDay===t,h:"Kiểm tra từ đã học lâu",p:S.oldDay===t?"Đã kiểm tra từ cũ hôm nay. Từ nào quên đã được đưa vào “Ôn từ đến hạn”.":`Có ${oldN} từ đã học lâu. Làm một bài kiểm tra để xem còn nhớ không; từ nào quên sẽ được đưa vào ôn.`,b:"Kiểm tra",go:()=>{S.qsrc="old";save();show("kt")}}]:[]),
+  {ok:dueR===0,h:"Ôn từ đến hạn",p:dueR?`Còn ${dueR} từ đến hạn.<span class="dt"> Ôn 1 vòng bằng trắc nghiệm và gõ pinyin.</span>`:"Không còn từ nào đến hạn ôn hôm nay.",b:"Ôn ngay",go:()=>goQuiz("mix","due")},
+  {ok:nl===0,h:"Học từ mới",p:!unseen?"Bạn đã học hết từ vựng hiện có!":nl?`Đã học ${newUsed()}/${S.opt.newMax} từ mới, còn ${nl} từ.<span class="dt"> Mỗi từ mới được giới thiệu trước rồi mới làm bài.</span>`:`Đã học đủ ${newUsed()} từ mới hôm nay.`,b:"Học từ mới",go:()=>goQuiz("mix","new")},
+  ...(oldN||S.oldDay===t?[{ok:S.oldDay===t,h:"Kiểm tra từ đã học lâu",p:S.oldDay===t?"Đã kiểm tra từ cũ hôm nay. Từ nào quên đã được đưa vào “Ôn từ đến hạn”.":`Có ${oldN} từ đã học lâu.<span class="dt"> Làm một bài kiểm tra để xem còn nhớ không; từ nào quên sẽ được đưa vào ôn.</span>`,b:"Kiểm tra",go:()=>{S.qsrc="old";save();show("kt")}}]:[]),
   (()=>{const L=learnedPts(),rv=L.filter(i=>gpReview(i)).length;
    if(S.gpDay===t)return{ok:true,h:"Luyện ngữ pháp đã học",p:"Đã luyện ngữ pháp hôm nay."};
-   if(!L.length)return{ok:false,h:"Luyện ngữ pháp đã học",p:"Bạn chưa học điểm ngữ pháp nào. Hãy mở mục Học và đọc ít nhất 1 điểm trước, sau đó luyện trên điểm đó.",b:"Học ngữ pháp",go:()=>{S.np.m="hoc";save();show("np")}};
-   return{ok:false,h:"Luyện ngữ pháp đã học",p:`Luyện sắp xếp câu trên ${L.length} điểm đã học${rv?`, trong đó ${rv} điểm cần ôn lại`:""}.`,b:"Luyện ngay",go:()=>{S.np.sel="learned";S.np.m="sx";save();show("np")}}})(),
-  (()=>{const nL=prPool().length;return nL||S.pronDay===t?null:{ok:false,h:"Luyện phát âm",p:"Luyện phát âm dùng các từ bạn đã học. Hãy học từ mới trước.",b:"Học từ mới",go:()=>goQuiz("mix","new")}})()||{ok:S.pronDay===t,h:"Luyện phát âm",p:S.pronDay===t?"Đã luyện phát âm hôm nay.":`Nghe mẫu rồi đọc to ${Math.min(10,prPool().length)} từ đã học${dict?", máy sẽ nghe và chấm":dictSt==="pending"?"":" (ở đây không có micro nên tự đọc theo)"}.`,b:"Luyện ngay",go:()=>{S.pyM="luyen";save();show("py")}},
-  {ok:S.gameDay===t,h:"Chơi 1 trò bộ thủ",p:S.gameDay===t?"Đã chơi xong một trò hôm nay.":`Gợi ý hôm nay: ${gm[1]}. Chơi hết một lượt là hoàn thành.`,b:"Chơi",go:()=>{show("bt");showBM(gm[0])}}];
+   if(!L.length)return{ok:false,h:"Luyện ngữ pháp đã học",p:`Bạn chưa học điểm ngữ pháp nào.<span class="dt"> Hãy mở mục Học và đọc ít nhất 1 điểm trước, sau đó luyện trên điểm đó.</span>`,b:"Học ngữ pháp",go:()=>{S.np.m="hoc";save();show("np")}};
+   return{ok:false,h:"Luyện ngữ pháp đã học",p:`Sắp xếp câu trên ${L.length} điểm đã học${rv?`<span class="dt">, trong đó ${rv} điểm cần ôn lại</span>`:""}.`,b:"Luyện ngay",go:()=>{S.np.sel="learned";S.np.m="sx";save();show("np")}}})(),
+  (()=>{const nL=prPool().length;return nL||S.pronDay===t?null:{ok:false,h:"Luyện phát âm",p:`Hãy học từ mới trước.<span class="dt"> Luyện phát âm dùng các từ bạn đã học.</span>`,b:"Học từ mới",go:()=>goQuiz("mix","new")}})()||{ok:S.pronDay===t,h:"Luyện phát âm",p:S.pronDay===t?"Đã luyện phát âm hôm nay.":`Đọc to ${Math.min(10,prPool().length)} từ đã học.<span class="dt">${dict?" Máy sẽ nghe và chấm.":dictSt==="pending"?"":" Ở đây không có micro nên tự đọc theo."}</span>`,b:"Luyện ngay",go:()=>{S.pyM="luyen";save();show("py")}},
+  {ok:S.gameDay===t,h:"Chơi 1 trò bộ thủ",p:S.gameDay===t?"Đã chơi xong một trò hôm nay.":`Gợi ý: ${gm[1]}.<span class="dt"> Chơi hết một lượt là hoàn thành.</span>`,b:"Chơi",go:()=>{show("bt");showBM(gm[0])}}];
  $("#hnSub").textContent=new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"});
  $("#hnStreak").textContent=streak();
  $("#hnTasks").innerHTML=T4.map((x,k)=>`<div class="task${x.ok?" dn":""}"><span class="tk0">${x.ok?"✓":k+1}</span><div class="tx"><h3>${x.h}</h3><p>${x.p}</p></div>${x.ok?"":`<button class="ok" data-k="${k}">${x.b}</button>`}</div>`).join('');
