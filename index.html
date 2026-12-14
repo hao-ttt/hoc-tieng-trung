@@ -99,6 +99,7 @@ main.wrap{padding-block:20px calc(48px + env(safe-area-inset-bottom,0px))}
 section[hidden]{display:none}
 .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .modes button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn);font-weight:600}
+.gtU{margin-top:4px;font-size:15px;color:var(--ink)}.gtU b{color:var(--red)}
 .qset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-bottom:14px}
 .qset label,.qset1{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute);font-weight:600;min-width:0}
 .qset1{max-width:360px;margin:0 auto 14px}
@@ -772,7 +773,7 @@ const miss=w=>{qWrong.push(w);markDay();if(sess)sess.fail.add(w.h);if(S.qsrc==="
 const drawQ=()=>{const el=$("#quiz");
  if(sess&&qi>=Q.length&&!sNext()){
   const fl=[...sess.fail].length;
-  el.innerHTML=`<div class="qbox done"><b class="hz pop">棒</b><p style="font-size:20px;font-weight:700">Bạn đã nhớ hết ${sess.all.length} từ${S.qsrc==="new"?" mới":" cần ôn"}!</p><p class="note">${Q.length} câu · ${score} câu đúng · ${fl} từ từng làm sai${fl?" (sẽ ôn lại vào ngày mai)":""}.</p><div class="wl">${sess.all.map(w=>`<div><span class="hz">${esc(w.h)}</span> ${esc(w.p)} · ${esc(w.v)}${sess.fail.has(w.h)?' <span class="st d">ôn lại mai</span>':""}</div>`).join('')}</div><div class="ctl"><button class="ok" id="toHn">Về Hôm nay</button><button id="re">Làm tiếp danh sách khác</button></div></div>`;
+  el.innerHTML=`<div class="qbox done"><b class="hz pop">棒</b><p style="font-size:20px;font-weight:700">Bạn đã nhớ hết ${sess.all.length} từ${S.qsrc==="new"?" mới":" cần ôn"}!</p><p class="note">${Q.length} câu · ${score} câu đúng · ${fl} từ từng làm sai${S.qsrc==="new"?". Ngày mai tất cả các từ này sẽ có trong “Ôn từ đến hạn”.":fl?" (sẽ ôn lại vào ngày mai, các từ còn lại được giãn lịch ôn xa hơn).":"."}</p><div class="wl">${sess.all.map(w=>`<div><span class="hz">${esc(w.h)}</span> ${esc(w.p)} · ${esc(w.v)}${sess.fail.has(w.h)?` <span class="st d">${S.qsrc==="new"?"từng làm sai":"ôn lại mai"}</span>`:""}</div>`).join('')}</div><div class="ctl"><button class="ok" id="toHn">Về Hôm nay</button><button id="re">Làm tiếp danh sách khác</button></div></div>`;
   $("#toHn").onclick=()=>show("hn");$("#re").onclick=()=>{S.qsrc=S.qsrc==="due"&&newList().length?"new":"all";save();newQuiz()};qCounts();return}
  if(qi>=Q.length){if(S.qsrc==="old"&&Q.length){S.oldDay=today();markDay()}const pts=Math.round(score/Q.length*10);if(S.qsrc==="all"&&Q.length>=10&&pts>(S.bests[mode]||0)){S.bests[mode]=pts;save()}
  el.innerHTML=`<div class="qbox done"><b>${score}/${Q.length}</b><p>${score===Q.length?"Xuất sắc! 太棒了!":score>=Q.length*.7?"Làm tốt lắm, tiếp tục nhé.":S.qsrc==="due"?"Làm thêm một vòng để ôn lại các từ sai nhé.":"Ôn lại thẻ từ rồi thử lại nhé."}</p>${S.qsrc==="due"?`<p class="note">Đã ôn xong 1 vòng: ${qDone} từ đúng, ${qWrong.length} từ sai.</p>
@@ -906,18 +907,23 @@ const GPT=G.map(([t,f,d,ex],i)=>{const c=i>=NG0?S.cg[i-NG0]:null,pk=c&&c.pk?S.pa
 const GS=GPT.flatMap(p=>p.ex.map(([z,py,v])=>({z,p:py,v,pi:p.i,t:p.t,f:p.f})));
 const MAST=3;
 S.gp=S.gp||{};S.np={m:"hoc",grp:"all",sel:"all",...(S.np||{})};
-const gpN=i=>S.gp[i]||0;
-const credit=i=>{S.gp[i]=gpN(i)+1;S.gpl[i]=today();S.gpDay=today();markDay()};
-const gpReview=i=>gpN(i)>=MAST&&S.gpl[i]!=null&&today()-S.gpl[i]>=7;
-const badge=i=>gpReview(i)?'<span class="st d">cần ôn lại</span>':gpN(i)>=MAST?'<span class="st k">✓ đã nắm</span>':`<span class="st l">luyện đúng ${gpN(i)}/${MAST}</span>`;
+/* đã nắm = sắp xếp câu đúng 3 lần (S.gp) và gõ câu đúng 1 lần (S.gpt) */
+if(!S.gpt){S.gpt={};Object.keys(S.gp).forEach(k=>{if(S.gp[k]>=MAST)S.gpt[k]=1})}
+const gpN=i=>S.gp[i]||0,gptN=i=>S.gpt[i]||0;
+const gpOk=i=>gpN(i)>=MAST&&gptN(i)>=1;
+const gpMark=i=>{S.gpl[i]=today();S.gpDay=today();markDay()};
+const credit=i=>{S.gp[i]=gpN(i)+1;gpMark(i)};
+const creditT=i=>{S.gpt[i]=gptN(i)+1;gpMark(i)};
+const gpReview=i=>gpOk(i)&&S.gpl[i]!=null&&today()-S.gpl[i]>=7;
+const badge=i=>gpReview(i)?'<span class="st d">cần ôn lại</span>':gpOk(i)?'<span class="st k">✓ đã nắm</span>':`<span class="st l">sắp xếp ${Math.min(gpN(i),MAST)}/${MAST} · gõ ${Math.min(gptN(i),1)}/1</span>`;
 const npChips=()=>{$("#npG").innerHTML=[["all","Tất cả"],...Object.entries(GRP)].map(([k,n])=>`<button data-g="${k}" aria-pressed="${S.np.grp===k}">${n} (${k==="all"?GPT.length:GPT.filter(p=>p.g===k).length})</button>`).join('')};
 const renderGram=()=>{const q=strip($("#npQ").value.trim());
  const list=GPT.filter(p=>(q||S.np.grp==="all"||p.g===S.np.grp)&&(!q||strip([p.t,p.f,p.d,GRP[p.g],...p.ex.flat()].join(" ")).includes(q)));
- $("#npC").textContent=`${q&&S.np.grp!=="all"?"Tìm trong mọi nhóm · ":""}${list.length} điểm ngữ pháp · đã nắm ${GPT.filter(p=>gpN(p.i)>=MAST).length}/${GPT.length}`;
+ $("#npC").textContent=`${q&&S.np.grp!=="all"?"Tìm trong mọi nhóm · ":""}${list.length} điểm ngữ pháp · đã nắm ${GPT.filter(p=>gpOk(p.i)).length}/${GPT.length}`;
  $("#gram").innerHTML=list.length?list.map(p=>`<details class="gc" data-i="${p.i}"${q?" open":""}><summary><h3>${p.t}</h3><span class="f">${p.f}</span>${badge(p.i)}${p.c?`<span class="st nw">${p.c.pk?"gói":"tự tạo"}</span>`:""}</summary><div class="gcb"><p>${p.d}</p>${p.ex.map(([z,py,v])=>`<div class="ex"><button data-h="${z}" aria-label="Nghe">🔊</button><div><span class="z hz">${z}</span><small>${py} · ${v}</small></div></div>`).join('')}<div class="ctl"><button data-pr="sx" data-i="${p.i}">Luyện sắp xếp điểm này</button><button data-pr="go" data-i="${p.i}">Luyện gõ điểm này</button></div><p class="note">${GRP[p.g]} · ${esc(p.lv)}</p>${p.c&&!p.c.pk?`<div class="ctl"><button data-ed="${p.i-NG0}">✎ Sửa</button><button data-del="${p.i-NG0}">Xóa điểm này</button></div>`:""}</div></details>`).join(''):`<p class="pyi">Không tìm thấy điểm ngữ pháp nào.</p>`};
 $("#npQ").oninput=renderGram;
 S.gseen=S.gseen||{};
-const learnedPts=()=>GPT.filter(p=>S.gseen[p.i]||gpN(p.i)>0).map(p=>p.i);
+const learnedPts=()=>GPT.filter(p=>S.gseen[p.i]||gpN(p.i)>0||gptN(p.i)>0).map(p=>p.i);
 $("#gram").addEventListener("toggle",e=>{const d=e.target;if(d.tagName==="DETAILS"&&d.open&&!S.gseen[d.dataset.i]){S.gseen[d.dataset.i]=1;save()}},true);
 $("#npG").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.np.grp=b.dataset.g;save();npChips();renderGram()};
 $("#gram").onclick=e=>{const b=e.target.closest("button");if(!b)return;
@@ -968,7 +974,8 @@ const diffMark=(a,b)=>{a=[...a];b=[...b];const n=a.length,m=b.length,D=Array.fro
 const gtNext=()=>{if(!gtPool.length){gtList=[];$("#gtP").innerHTML=`<p class="pyi">${S.np.sel==="learned"?"Bạn chưa học điểm ngữ pháp nào. Hãy vào mục Học và mở đọc một điểm trước.":"Không có câu nào để luyện."}</p>`;$("#gtL").textContent="";$("#gtF").textContent="";$("#gtC").textContent="";return}
  if(!gtList.length||gtI>=gtList.length){gtList=shuffle(gtPool);gtI=0}const s=gtList[gtI];gtLock=false;gtHint=0;
  $("#gtP").innerHTML=gtMode==="vi"?`<div style="font-size:24px;font-weight:700">${esc(s.v)}</div>`:`<button type="button" id="gtSay2" style="font-size:20px">🔊 Nghe lại</button>`;
- $("#gtL").textContent="Điểm ngữ pháp: "+s.t;$("#gtH").textContent="";$("#gtF").textContent="";
+ {const unk=[...new Set(segW(s.z))].filter(h=>!S.srs[h]).map(XW).filter(Boolean);
+  $("#gtL").innerHTML=esc("Điểm ngữ pháp: "+s.t)+(unk.length?`<div class="gtU">Từ chưa học: ${unk.map(w=>`<b>${esc(w.p)}</b> (${esc(w.v)})`).join(" · ")}</div>`:"")}$("#gtH").textContent="";$("#gtF").textContent="";
  const i=$("#gtI");i.value="";i.readOnly=false;i.style.borderColor="";$("#gtB").textContent="Kiểm tra";
  if(gtMode==="ear"){$("#gtSay2").onclick=()=>say(s.z);if(S.view==="np"&&S.np.m==="go")say(s.z)}
  $("#gtC").textContent=`Lượt này: đúng ${gtOk}/${gtN} · còn ${gtList.length-gtI} câu chưa gặp`};
@@ -984,7 +991,7 @@ $("#gtForm").onsubmit=e=>{e.preventDefault();if(gtLock===true){gtI++;gtNext();re
   return}
  if(hasHz(v)){const a=gtClean(s.z),b=gtClean(v);ok=gtAlts(s.z).includes(b);if(ok&&a!==b)msg="Đúng rồi! Câu mẫu:";if(!ok){shown=diffMark(a,b);msg=[...b].length>[...a].length?"Chưa đúng, bạn gõ thừa chữ.":"Chưa đúng, chữ tô vàng là chỗ thiếu hoặc sai."}}
  else{const r=checkPy({h:s.z,p:s.p},v);ok=r==="dung";msg=r==="thanh"?"Đúng chữ nhưng sai thanh điệu.":r==="thieu"?"Đúng chữ nhưng chưa ghi thanh điệu.":null}
- gtN++;if(ok){gtOk++;credit(s.pi)}gtLock=ok?true:"retry";if(ok)i.readOnly=true;const F=$("#gtF");
+ gtN++;if(ok){gtOk++;creditT(s.pi)}gtLock=ok?true:"retry";if(ok)i.readOnly=true;const F=$("#gtF");
  F.innerHTML=`${ok?(msg||"Đúng rồi!"):(msg||"Chưa đúng.")} <span class="hz" style="font-size:22px">${shown}</span> · ${esc(s.p)}${gtMode==="ear"?" · "+esc(s.v):""}`;
  if(!ok)F.innerHTML+=`<div class="note" style="font-weight:400">Hãy gõ lại cho đúng (không tính điểm), hoặc bấm “Bỏ qua” để sang câu khác.</div>`;
  F.style.color=ok?"var(--green)":"var(--red)";i.style.borderColor=ok?"var(--green)":"var(--red)";$("#gtB").textContent=ok?"Tiếp →":"Thử lại";if(!ok){i.focus();i.select()}$("#gtC").textContent=`Lượt này: đúng ${gtOk}/${gtN} · còn ${gtList.length-gtI-1} câu chưa gặp`;say(s.z)};
@@ -1992,7 +1999,7 @@ const drawHn=()=>{const t=today(),dueR=W.filter(w=>isDue(w.h)).length,unseen=W.f
  $("#hnSum").textContent=`Số “cần học hôm nay” ở đầu trang = ${dueR} từ đến hạn ôn + ${nl} từ mới = ${dueR+nl}. Cả hai được học bằng bài tập trong tab Kiểm tra.`;
  $("#hnTasks").onclick=e=>{const b=e.target.closest("button");if(b)T4[+b.dataset.k].go()};
  const nd=T4.filter(x=>x.ok).length;$("#hnDone").innerHTML=nd===T4.length?`<div class="alldone">Hoàn thành hết việc hôm nay! 太棒了! Hẹn gặp lại ngày mai.</div>`:`<p class="note">Đã xong ${nd}/${T4.length} việc.</p>`;
- const k=W.filter(w=>box(w.h)>=4).length,l=W.filter(w=>box(w.h)>0&&box(w.h)<4).length,gm2=GPT.filter(p=>gpN(p.i)>=MAST).length;
+ const k=W.filter(w=>box(w.h)>=4).length,l=W.filter(w=>box(w.h)>0&&box(w.h)<4).length,gm2=GPT.filter(p=>gpOk(p.i)).length;
  $("#hnStats").innerHTML=[[`${k}/${W.length}`,"từ đã thuộc"],[l,"từ đang học"],[`${gm2}/${GPT.length}`,"điểm ngữ pháp đã nắm"],[S.days.length,"ngày đã học"]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')};
 
 /* ===== nội dung tự thêm: gói bài học + điểm ngữ pháp tự tạo ===== */
@@ -2051,7 +2058,7 @@ const packJSON=(name,words,gram)=>JSON.stringify({type:"hoc-tieng-trung-goi",ver
 const copyTxt=async(t,el,msg)=>{try{await navigator.clipboard.writeText(t);el.textContent=msg}catch(e){el.innerHTML=`Không sao chép tự động được. Hãy chọn và sao chép đoạn dưới đây:<textarea rows="5" readonly style="width:100%;margin-top:6px">${esc(t)}</textarea>`}};
 /* xóa điểm ngữ pháp tự thêm (vị trí j trong S.cg): dời tiến độ của các điểm phía sau */
 const delCg=js=>{[...js].sort((a,b)=>b-a).forEach(j=>{const k=NG0+j;
- [S.gp,S.gpl,S.gseen].forEach(m=>{if(!m)return;const o={...m};Object.keys(m).forEach(x=>delete m[x]);Object.entries(o).forEach(([x,v])=>{x=+x;if(x<k)m[x]=v;else if(x>k)m[x-1]=v})});
+ [S.gp,S.gpt,S.gpl,S.gseen].forEach(m=>{if(!m)return;const o={...m};Object.keys(m).forEach(x=>delete m[x]);Object.entries(o).forEach(([x,v])=>{x=+x;if(x<k)m[x]=v;else if(x>k)m[x-1]=v})});
  const sel=S.np.sel||"";if(sel.startsWith("p:")){const x=+sel.slice(2);if(x===k)S.np.sel="all";else if(x>k)S.np.sel="p:"+(x-1)}
  S.cg.splice(j,1)})};
 const reloadTo=v=>{S.view=v;save();setTimeout(()=>location.reload(),300)};
@@ -2153,7 +2160,7 @@ $("#bkLoad").onclick=async()=>{if(bkPending){S={...S,...bkPending,opt:{...S.opt,
  let o;try{o=await dec2($("#bkIn").value);if(!o||typeof o!=="object"||!o.srs)throw 0}catch(e){bkF(e&&e.message==="nozip"?"Trình duyệt này quá cũ, không đọc được mã nén. Hãy cập nhật trình duyệt hoặc dùng máy khác.":"Mã không hợp lệ. Hãy kiểm tra lại: mã bắt đầu bằng HTT1: hoặc HTT2:",false);return}
  const n=Object.keys(o.srs).length,when=o.exported?new Date(o.exported).toLocaleString("vi-VN"):"không rõ";bkPending=o;
  $("#bkLoad").textContent="Xác nhận khôi phục";$("#bkCancel").hidden=false;bkF(`Bản sao lưu lúc ${when}, có ${n} từ đã học${(o.packs||[]).length?`, ${o.packs.length} gói bài học`:""}${(o.cg||[]).filter(g=>!g.pk).length?`, ${o.cg.filter(g=>!g.pk).length} điểm ngữ pháp tự tạo`:""}. Tiến độ hiện tại trên máy này sẽ bị thay thế. Bấm “Xác nhận khôi phục” để tiếp tục.`,false)};
-$("#rsBtn").onclick=()=>{const n=Object.keys(S.srs).length;$("#rsTxt").textContent=`Xóa tiến độ của ${n} từ đã học, ${GPT.filter(p=>gpN(p.i)>0).length} điểm ngữ pháp đã luyện và ${S.days.length} ngày học?`;$("#rsAsk").hidden=false;$("#rsBtn").hidden=true};
+$("#rsBtn").onclick=()=>{const n=Object.keys(S.srs).length;$("#rsTxt").textContent=`Xóa tiến độ của ${n} từ đã học, ${GPT.filter(p=>gpN(p.i)>0||gptN(p.i)>0).length} điểm ngữ pháp đã luyện và ${S.days.length} ngày học?`;$("#rsAsk").hidden=false;$("#rsBtn").hidden=true};
 $("#rsNo").onclick=()=>{$("#rsAsk").hidden=true;$("#rsBtn").hidden=false};
 $("#rsYes").onclick=()=>{S={opt:S.opt,view:"hn",packs:S.packs,cw:S.cw,cg:S.cg,note:S.note};save();try{localStorage.removeItem("htt-last")}catch(e){}$("#rsTxt").textContent="Đã xóa. Đang tải lại…";setTimeout(()=>location.reload(),400)};
 $("#bkCancel").onclick=()=>{bkPending=null;$("#bkLoad").textContent="Khôi phục";$("#bkCancel").hidden=true;bkF("",true)};
