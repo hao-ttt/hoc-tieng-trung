@@ -99,6 +99,11 @@ main.wrap{padding-block:20px calc(48px + env(safe-area-inset-bottom,0px))}
 section[hidden]{display:none}
 .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .modes button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn);font-weight:600}
+.qset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-bottom:14px}
+.qset label,.qset1{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute);font-weight:600;min-width:0}
+.qset1{max-width:360px;margin:0 auto 14px}
+.qset select,.qset1 select{width:100%;min-height:44px;font-size:16px;color:var(--ink);font-weight:400}
+@media(max-width:600px){.qset{grid-template-columns:1fr 1fr}.qset .qtop{grid-column:1/-1}.qset select{font-size:15px;padding-inline:8px}}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .chips button{border-radius:999px;min-height:40px;padding:6px 14px;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -179,7 +184,7 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
 </section>
 
 <section id="v-the" hidden>
-  <div class="chips" id="topics1"></div>
+  <label class="qset1"><span>Cấp độ</span><select id="topics1" aria-label="Cấp độ"></select></label>
   <div class="stage">
     <div>
       <div class="fc" id="card" tabindex="0" role="button" aria-label="Lật thẻ"></div>
@@ -191,7 +196,7 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
     </div>
     <aside class="side">
       <h2 class="dt">Xem lại thẻ từ</h2>
-      <p class="dt">Lật thẻ để xem lại từ theo chủ đề. Việc học từ mới và ôn từ đến hạn được làm bằng bài tập ở tab Hôm nay và Kiểm tra.</p>
+      <p class="dt">Lật thẻ để xem lại từ theo cấp độ. Việc học từ mới và ôn từ đến hạn được làm bằng bài tập ở tab Hôm nay và Kiểm tra.</p>
       <label><input type="checkbox" id="hideKnown"> Ẩn từ đã thuộc</label>
       <label><input type="checkbox" id="viFirst"> Hiện nghĩa tiếng Việt trước</label>
       <label><input type="checkbox" id="autoSay"> Tự đọc khi chuyển thẻ</label>
@@ -220,20 +225,12 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
 </style>
 <section id="v-kt" hidden>
   <div class="qz">
-    <div class="modes" id="qsrc">
-      <button data-s="all" aria-pressed="true">Tất cả từ</button>
-      <button data-s="due" aria-pressed="false">Từ đến hạn <span id="qsrcD"></span></button>
-      <button data-s="new" aria-pressed="false">Từ mới hôm nay <span id="qsrcW"></span></button>
-      <button data-s="old" aria-pressed="false">Từ đã học lâu <span id="qsrcO"></span></button>
-    </div>
-    <div class="chips" id="topics2"></div>
-    <div class="modes" id="modes">
-      <button data-m="mix" aria-pressed="false">Hỗn hợp</button>
-      <button data-m="hz2vi" aria-pressed="true">Chữ Hán → Nghĩa</button>
-      <button data-m="vi2hz" aria-pressed="false">Nghĩa → Chữ Hán</button>
-      <button data-m="ear" aria-pressed="false">Nghe → Chữ Hán</button>
-      <button data-m="hz2py" aria-pressed="false">Chữ Hán → Pinyin</button>
-      <button data-m="type" aria-pressed="false">Gõ pinyin</button>
+    <div class="qset">
+      <label><span>Từ</span><select id="qsrcS" aria-label="Kiểm tra từ nào">
+        <option value="all">Tất cả từ</option><option value="due">Từ đến hạn</option><option value="new">Từ mới hôm nay</option><option value="old">Từ đã học lâu</option></select></label>
+      <label><span>Cách hỏi</span><select id="modeS" aria-label="Kiểu câu hỏi">
+        <option value="mix">Hỗn hợp</option><option value="hz2vi">Chữ Hán → Nghĩa</option><option value="vi2hz">Nghĩa → Chữ Hán</option><option value="ear">Nghe → Chữ Hán</option><option value="hz2py">Chữ Hán → Pinyin</option><option value="type">Gõ pinyin</option></select></label>
+      <label class="qtop"><span>Cấp độ</span><select id="topics2" aria-label="Cấp độ"></select></label>
     </div>
     <div class="note dt" id="qbest" style="margin:-4px 0 12px"></div>
     <div id="mcRow" hidden style="background:var(--soft);border-radius:14px;padding:8px 14px;margin:-4px 0 14px;font-size:14px"><label class="tlab" style="flex-wrap:wrap;min-height:40px">Trắc nghiệm đúng <select id="mcN" style="min-height:36px;padding:2px 8px"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> lần thì từ được tính là hoàn thành</label><div class="note dt" style="margin:0 0 4px">Gõ pinyin đúng 1 lần là hoàn thành ngay. Làm sai thì đếm lại từ đầu.</div><label class="tlab" style="min-height:40px">Số từ mới mỗi ngày <select id="newMax" style="min-height:36px;padding:2px 8px"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label></div>
@@ -317,7 +314,7 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
 <section id="v-ds" hidden>
   <div class="tools">
     <input id="q" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa…" aria-label="Tìm từ">
-    <select id="topicSel" aria-label="Chủ đề"></select>
+    <select id="topicSel" aria-label="Cấp độ"></select>
   </div>
   <div class="cnt" id="cnt"></div>
   <table>
@@ -690,9 +687,17 @@ const stats=()=>{const k=W.filter(w=>box(w.h)>=4).length,l=W.filter(w=>box(w.h)>
  $("#sKnown").textContent=`${k}/${W.length}`;$("#sLearn").textContent=l;$("#sDue").textContent=due;$("#pBar").style.width=(k/W.length*100)+"%"};
 
 /* topics */
-const topicChips=(el,cb)=>{const list=[["all","Tất cả"],...Object.entries(T)];el.innerHTML=list.map(([k,n])=>`<button data-t="${k}" aria-pressed="${S.topic===k}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest("button");if(!b)return;S.topic=b.dataset.t;save();syncTopics();cb()}};
-const syncTopics=()=>{document.querySelectorAll("#topics1 button,#topics2 button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===S.topic));$("#topicSel").value=S.topic};
-const inTopic=w=>S.topic==="all"||w.t===S.topic;
+/* lọc theo cấp độ: HSK 1 có sẵn, HSK 2–4 khi đã nhập gói; gói tự tạo khác đứng riêng */
+const pkLv=id=>{const p=(S.packs||[]).find(x=>x.id===id),m=p&&/HSK\s*([1-9])/i.exec(p.name);return m?"lv"+m[1]:"pk"+id};
+const wLv=w=>w.x?pkLv(w.x):w.o?"old":"lv1";
+const lvList=()=>{const n={};W.forEach(w=>{const k=wLv(w);n[k]=(n[k]||0)+1});
+ const L=[1,2,3,4].map(i=>["lv"+i,"HSK "+i,n["lv"+i]||0]);
+ Object.keys(n).filter(k=>/^lv[5-9]$/.test(k)).sort().forEach(k=>L.push([k,"HSK "+k.slice(2),n[k]]));
+ (S.packs||[]).filter(p=>pkLv(p.id).startsWith("pk")).forEach(p=>L.push(["pk"+p.id,p.name,n["pk"+p.id]||0]));return L};
+const topicOpts=()=>`<option value="all">Tất cả cấp độ (${W.length} từ)</option>`+lvList().map(([k,l,c])=>`<option value="${esc(k)}"${c?"":" disabled"}>${esc(l)}${c?` (${c} từ)`:" — chưa nhập gói"}</option>`).join("");
+const topicChips=(el,cb)=>{el.innerHTML=topicOpts();el.onchange=()=>{S.topic=el.value;save();syncTopics();cb()}};
+const syncTopics=()=>{if(S.topic!=="all"&&!lvList().some(([k,,c])=>k===S.topic&&c))S.topic="all";["#topics1","#topics2","#topicSel"].forEach(q=>{const e=$(q);if(e)e.value=S.topic})};
+const inTopic=w=>S.topic==="all"||wLv(w)===S.topic;
 
 /* flashcards */
 let deck=[],idx=0,flipped=false;
@@ -704,7 +709,7 @@ const build=keep=>{const cur=deck[idx];deck=W.filter(w=>inTopic(w)&&!(S.opt.hide
 const boxes=b=>`<div class="boxes" aria-label="Hộp ${b}/6">${[1,2,3,4,5,6].map(i=>`<i class="${i<=b?"on":""}"></i>`).join('')}</div>`;
 const draw=()=>{const c=$("#card");
  if(!deck.length){
-  c.innerHTML=`<div><div class="big hz">棒</div><div class="vi">Bạn đã thuộc hết chủ đề này!</div><div class="hv">Bỏ chọn “Ẩn từ đã thuộc” để xem lại.</div></div>`;return}
+  c.innerHTML=`<div><div class="big hz">棒</div><div class="vi">Bạn đã thuộc hết từ ở cấp độ này!</div><div class="hv">Bỏ chọn “Ẩn từ đã thuộc” để xem lại.</div></div>`;return}
  if(idx>=deck.length)idx=0;const w=deck[idx],b=box(w.h);
  const front=S.opt.viFirst?`<div class="vi">${esc(w.v)}</div>`:`<div class="big hz">${esc(w.h)}</div>`;
  const back=`<div class="big hz">${esc(w.h)}</div><div class="py">${esc(w.p)}</div><div class="vi">${esc(w.v)}</div><div class="hv">Hán Việt: ${esc(w.hv)} · ${T[w.t]}</div>`;
@@ -726,9 +731,9 @@ let mode="hz2vi",Q=[],qi=0,score=0,locked=false,qWrong=[];
 const pool=()=>{const p=W.filter(inTopic);return p.length>=4?p:W};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const oldList=()=>W.filter(w=>box(w.h)>=3&&!isDue(w.h));
-const qCounts=()=>{$("#qsrcD").textContent=`(${dueList().length})`;$("#qsrcW").textContent=`(${newList().length})`;$("#qsrcO").textContent=`(${oldList().length})`};
+const qCounts=()=>{const o=$("#qsrcS").options,n={due:dueList().length,new:newList().length,old:oldList().length},L={all:"Tất cả từ",due:"Từ đến hạn",new:"Từ mới hôm nay",old:"Từ đã học lâu"};[...o].forEach(x=>x.textContent=L[x.value]+(x.value in n?` (${n[x.value]})`:""))};
 const newQuiz=()=>{if(!["all","due","new","old"].includes(S.qsrc))S.qsrc="all";const p=pool(),due=S.qsrc!=="all";const src=S.qsrc==="due"?dueList():S.qsrc==="new"?newList():S.qsrc==="old"?oldList():p;
- document.querySelectorAll("#qsrc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===S.qsrc));qCounts();
+ $("#qsrcS").value=S.qsrc;$("#modeS").value=mode;qCounts();
  $("#qbest").textContent=due?"":`Kỷ lục ở kiểu bài này: ${S.bests[mode]||0}/10`;$("#mcRow").hidden=S.qsrc!=="new";if(S.qsrc==="new")$("#qbest").textContent="Học từ mới: buổi học chạy đến khi bạn nhớ hết mọi từ. Từ làm sai sẽ quay lại sau vài câu.";if(S.qsrc==="due")$("#qbest").textContent=`Ôn từ cũ: đi 1 vòng, mỗi từ hỏi 1 lần. Đúng tổng cộng 3 lần (tính cả trắc nghiệm lẫn gõ pinyin, cộng dồn qua các lần ôn) thì từ được đưa vào danh sách đã thuộc.`;if(S.qsrc==="old")$("#qbest").textContent="Kiểm tra các từ đã học lâu (hộp 3 trở lên, chưa đến hạn ôn). Làm sai từ nào thì từ đó được đưa vào “Ôn từ đến hạn”.";qOld=[0,0];$("#topics2").hidden=due;qDone=0;
  if(!src.length){Q=[];$("#quiz").innerHTML=`<div class="qbox done"><b class="hz">棒</b><p>${S.qsrc==="due"?"Không còn từ nào đến hạn ôn hôm nay.":S.qsrc==="old"?"Chưa có từ nào học lâu để kiểm tra. Từ sẽ xuất hiện ở đây khi lên hộp 3 trở lên.":"Đã học đủ từ mới hôm nay."}</p><button class="ok" id="toAll">Kiểm tra với tất cả từ</button></div>`;$("#toAll").onclick=()=>{S.qsrc="all";save();newQuiz()};return}
  qi=0;score=0;qWrong=[];
@@ -760,7 +765,7 @@ const hit=w=>{score++;markDay();if(S.qsrc==="all")return"";if(S.qsrc==="old"){qO
  const N=S.opt.mcN,c=(S.mc[w.h]||0)+1;if(c>=N){fin();return` · Đúng đủ ${N}/${N} lần: đã nhớ từ này!`}
  S.mc[w.h]=c;save();return` · Đúng ${c}/${N} lần, cần thêm ${N-c} lần nữa.`};
 const mcSel=$("#mcN");mcSel.value=String(S.opt.mcN);mcSel.onchange=()=>{S.opt.mcN=+mcSel.value;save()};
-$("#qsrc").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.qsrc=b.dataset.s;save();newQuiz()};
+$("#qsrcS").onchange=e=>{S.qsrc=e.target.value;save();newQuiz()};
 const miss=w=>{qWrong.push(w);markDay();if(sess)sess.fail.add(w.h);if(S.qsrc==="old"){qOld[1]++;delete S.mc[w.h];srsFail(w.h);return" · Đã đưa vào Ôn từ đến hạn."}const had=S.qsrc!=="all"&&S.mc[w.h];delete S.mc[w.h];srsFail(w.h);return had?" · Đếm lại từ đầu.":""};
 const drawQ=()=>{const el=$("#quiz");
  if(sess&&qi>=Q.length&&!sNext()){
@@ -792,7 +797,7 @@ const drawQ=()=>{const el=$("#quiz");
  el.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||locked)return;locked=true;const o=opts[+b.dataset.i];const ok=o===w;const extra=ok?hit(w):miss(w);
   el.querySelectorAll(".opts button").forEach((x,i)=>{if(opts[i]===w)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
   $("#fb").textContent=(ok?"Đúng rồi! ":"Chưa đúng. ")+`${w.h} · ${w.p} · ${w.v}`+extra;say(w.h);setTimeout(()=>{qi++;drawQ()},ok?(extra?1700:1100):2400)}};
-$("#modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;document.querySelectorAll("#modes button").forEach(x=>x.setAttribute("aria-pressed",x===b));newQuiz()};
+$("#modeS").onchange=e=>{mode=e.target.value;newQuiz()};
 
 /* chấm pinyin */
 const TM={};"aeiouv".split('').forEach((v,k)=>["āáǎà","ēéěè","īíǐì","ōóǒò","ūúǔù","ǖǘǚǜ"][k].split('').forEach((c,i)=>TM[c]=[v,i+1]));
@@ -826,7 +831,7 @@ const drawType=w=>{const el=$("#quiz");
   else{locked="retry";fb.textContent=`${msg} Đáp án: ${w.h} = ${w.p}${extra} Hãy gõ lại cho đúng (không tính điểm).`;fb.style.color="var(--red)";$("#tb").textContent="Thử lại";$("#tskip").hidden=false;ti.focus();ti.select()}}};
 
 /* list */
-const sel=$("#topicSel");sel.innerHTML=`<option value="all">Tất cả chủ đề</option>`+Object.entries(T).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+const sel=$("#topicSel");sel.innerHTML=topicOpts();
 const strip=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
 const stTag=h=>{const o=W.find(w=>w.h===h);const old=o&&o.o?' <span class="st l">chỉ HSK 2.0</span>':"";const b=box(h);return old+(!b?"":b>=4?'<span class="st k">đã thuộc</span>':isDue(h)?'<span class="st d">cần ôn</span>':`<span class="st l">hộp ${b}</span>`)};
 const drawList=()=>{const q=strip($("#q").value.trim());const r=W.filter(w=>inTopic(w)&&(!q||strip(w.h+" "+w.p+" "+w.v+" "+w.hv).includes(q)||strip(w.p).replace(/[\s']/g,"").includes(q.replace(/\s/g,""))));
@@ -1961,7 +1966,7 @@ const setPyM=m=>{pyMode=m;S.pyM=m;save();document.querySelectorAll("#pyM button"
 $("#pyM").onclick=e=>{const b=e.target.closest("button");if(b)setPyM(b.dataset.p)};
 
 /* hôm nay */
-const goQuiz=(m,src)=>{mode=m;document.querySelectorAll("#modes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===m));S.qsrc=src;save();show("kt");setTimeout(()=>{try{$("#qbest").scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},50)};
+const goQuiz=(m,src)=>{mode=m;$("#modeS").value=m;S.qsrc=src;save();show("kt");setTimeout(()=>{try{$("#qbest").scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},50)};
 const GAMES=[["lat","Lật thẻ"],["san","Săn chữ"],["do","Đố bộ"],["ghep","Ghép chữ"]];
 const drawHn=()=>{const t=today(),dueR=W.filter(w=>isDue(w.h)).length,unseen=W.filter(w=>!S.srs[w.h]).length,nl=Math.min(newLeft(),unseen);
  const gm=GAMES[t%GAMES.length],oldN=oldList().length;
