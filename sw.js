@@ -1,7 +1,7 @@
 /* Cho app chạy được khi không có mạng.
    Trang chính: lấy bản mới từ mạng nếu có, mất mạng thì dùng bản đã lưu.
    Font chữ và biểu tượng: dùng bản đã lưu, cập nhật ngầm. */
-const C="hoc-tieng-trung-v31";
+const C="hoc-tieng-trung-v32";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

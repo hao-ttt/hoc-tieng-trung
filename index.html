@@ -974,7 +974,7 @@ const diffMark=(a,b)=>{a=[...a];b=[...b];const n=a.length,m=b.length,D=Array.fro
 const gtNext=()=>{if(!gtPool.length){gtList=[];$("#gtP").innerHTML=`<p class="pyi">${S.np.sel==="learned"?"Bạn chưa học điểm ngữ pháp nào. Hãy vào mục Học và mở đọc một điểm trước.":"Không có câu nào để luyện."}</p>`;$("#gtL").textContent="";$("#gtF").textContent="";$("#gtC").textContent="";return}
  if(!gtList.length||gtI>=gtList.length){gtList=shuffle(gtPool);gtI=0}const s=gtList[gtI];gtLock=false;gtHint=0;
  $("#gtP").innerHTML=gtMode==="vi"?`<div style="font-size:24px;font-weight:700">${esc(s.v)}</div>`:`<button type="button" id="gtSay2" style="font-size:20px">🔊 Nghe lại</button>`;
- {const unk=[...new Set(segW(s.z))].filter(h=>!S.srs[h]).map(XW).filter(Boolean);
+ {let unk=[];try{unk=[...new Set(seg(s.z))].map(h=>W.find(w=>w.h===h)).filter(w=>w&&!S.srs[w.h])}catch(e){}
   $("#gtL").innerHTML=esc("Điểm ngữ pháp: "+s.t)+(unk.length?`<div class="gtU">Từ chưa học: ${unk.map(w=>`<b>${esc(w.p)}</b> (${esc(w.v)})`).join(" · ")}</div>`:"")}$("#gtH").textContent="";$("#gtF").textContent="";
  const i=$("#gtI");i.value="";i.readOnly=false;i.style.borderColor="";$("#gtB").textContent="Kiểm tra";
  if(gtMode==="ear"){$("#gtSay2").onclick=()=>say(s.z);if(S.view==="np"&&S.np.m==="go")say(s.z)}
