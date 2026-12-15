@@ -307,6 +307,8 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
 .sk summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}.sk h3{font-size:16px;margin:12px 0 4px}.sk ul{margin:4px 0 10px;padding-left:20px;line-height:1.6}.sk li{margin:3px 0}
 .sktbl{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0}.skr{display:grid;grid-template-columns:70px 80px 1fr 110px;gap:8px;padding:8px 10px;border-top:1px solid var(--line);font-size:15px}.skr:first-child{border-top:0}.skh{background:var(--soft);font-weight:700}
 @media (max-width:560px){.skr{grid-template-columns:1fr 1fr}.skh{display:none}.skr span:nth-child(3){grid-column:1/-1}}
+.skex .skr{grid-template-columns:62px 1.3fr 1fr 1fr;font-size:14px;gap:6px}
+@media (max-width:560px){.skex .skr{grid-template-columns:52px 1.3fr 1fr 1fr;font-size:13px;padding:7px 8px}.skex .skh{display:grid}.skex .skr span:nth-child(3){grid-column:auto}}
 .sknote{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.sknote textarea{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
 .lnk{background:none;border:none;padding:0;min-height:0;color:var(--btn);text-decoration:underline;font:inherit;cursor:pointer}
 #bkIn,#bkOut{font-family:inherit}
@@ -513,6 +515,32 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
       <li><b>Viết câu, viết đoạn:</b> app chưa chấm được câu và đoạn văn tự viết; nhờ người biết tiếng Trung xem giúp hoặc tự so với câu mẫu.</li></ul>
     </details>
 
+    <details><summary>Lịch ôn trong app: khi nào đến hạn</summary>
+      <h3>📚 Từ vựng</h3>
+      <ul><li><b>Học từ mới:</b> mỗi từ làm trắc nghiệm đúng 3 lần rồi gõ pinyin đúng 1 lần là học xong. Làm sai không bị đếm lại, từ đó được hỏi lại sau vài câu. Học xong thì từ được hẹn ôn vào <b>ngày mai</b>.</li>
+      <li><b>Từ đến hạn:</b> từ có ngày hẹn ôn là hôm nay hoặc đã qua. Mỗi từ đến hạn chỉ hỏi 1 lần trong lượt ôn.</li>
+      <li><b>Đúng ngay lần đầu:</b> được tính 1 lần đúng. Từ chưa thuộc được hẹn ôn lại <b>ngày mai</b>. Đủ 3 lần đúng (thường là 3 ngày ôn) thì vào danh sách <b>đã thuộc</b>, hẹn ôn sau <b>7 ngày</b>.</li>
+      <li><b>Sai lần đầu:</b> trắc nghiệm thì chọn lại đến khi đúng (không hiện đáp án); gõ pinyin thì hiện đáp án và phải gõ lại cho đúng. Lần đúng sau đó không được tính, từ hẹn ôn lại <b>ngày mai</b>, số lần đúng trước đó vẫn giữ.</li>
+      <li><b>Từ đã thuộc khi đến hạn:</b> đúng ngay thì giãn tiếp <b>7 → 15 → 30 ngày</b>, sau đó cứ 30 ngày ôn một lần. Sai lần đầu thì ra khỏi danh sách đã thuộc, ôn lại hằng ngày và đúng lại 3 lần từ đầu.</li></ul>
+      <p style="margin:6px 0 4px"><b>Ví dụ một từ học hôm nay (ngày 0):</b></p>
+      <div class="sktbl skex" role="table" aria-label="Ví dụ lịch ôn một từ">
+        <div class="skr skh" role="row"><span role="columnheader">Ngày</span><span role="columnheader">Kết quả</span><span role="columnheader">Tiến độ</span><span role="columnheader">Hẹn ôn</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 0</b></span><span role="cell">Học xong ở “Học từ mới”</span><span role="cell">0/3</span><span role="cell">ngày 1</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 1</b></span><span role="cell">Đúng ngay</span><span role="cell">1/3</span><span role="cell">ngày 2</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 2</b></span><span role="cell">Sai, chọn lại mới đúng</span><span role="cell">không tính, vẫn 1/3</span><span role="cell">ngày 3</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 3</b></span><span role="cell">Đúng ngay</span><span role="cell">2/3</span><span role="cell">ngày 4</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 4</b></span><span role="cell">Đúng ngay</span><span role="cell">3/3 · đã thuộc</span><span role="cell">ngày 11 (sau 7 ngày)</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 11</b></span><span role="cell">Đúng ngay</span><span role="cell">vẫn đã thuộc</span><span role="cell">ngày 26 (sau 15 ngày)</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 26</b></span><span role="cell">Sai lần đầu</span><span role="cell">ra khỏi đã thuộc, về 0/3</span><span role="cell">ngày 27, ôn hằng ngày lại</span></div>
+      </div>
+      <h3>📐 Ngữ pháp</h3>
+      <ul><li><b>Đã học:</b> một điểm được tính là đã học khi bạn đã luyện nó ít nhất 1 lần (sắp xếp câu hoặc gõ câu), đúng hay sai đều được. Chỉ mở ra đọc thì chưa tính. Lần luyện đầu tiên hẹn ôn điểm đó vào <b>ngày mai</b>.</li>
+      <li><b>Điểm đến hạn:</b> điểm có ngày hẹn ôn là hôm nay hoặc đã qua (nhãn “cần ôn”). Nhiệm vụ “Ôn ngữ pháp đến hạn” hỏi mỗi điểm 1 câu, làm xong câu đó (đúng hay sai) thì điểm rời khỏi danh sách hôm nay.</li>
+      <li><b>Đúng ngay lần đầu vào ngày đến hạn:</b> giãn lịch ôn <b>2 → 4 → 7 → 15 → 30 ngày</b>. Đúng qua 3 lần ôn ở 3 ngày khác nhau là <b>✓ đã nắm</b>.</li>
+      <li><b>Sai lần đầu ở một câu:</b> điểm đó quay về ôn lại <b>ngày mai</b> và đếm lại từ đầu, kể cả điểm đã nắm. Xếp hay gõ lại cho đúng sau đó thì không được tính.</li>
+      <li><b>Luyện thêm khi chưa đến hạn:</b> đúng thì lịch không đổi; sai lần đầu thì điểm đó được hẹn ôn ngày mai.</li></ul>
+      <p class="note" style="margin:4px 0 0">Ví dụ: ngày 1 luyện lần đầu → ngày 2 đúng (ôn đúng 1/3, hẹn ngày 4) → ngày 4 đúng (2/3, hẹn ngày 8) → ngày 8 đúng (3/3, đã nắm, hẹn ngày 15).</p>
+    </details>
     <details><summary>Lịch học gợi ý</summary>
       <ul><li><b>Mỗi ngày:</b> làm hết nhiệm vụ trong tab Hôm nay (ôn từ, học từ mới, ngữ pháp, phát âm). Đều đặn quan trọng hơn học dồn.</li>
       <li><b>Mỗi cấp một lúc:</b> học xong HSK 1 rồi mới nhập gói HSK 2, tránh ôm quá nhiều từ.</li>
@@ -682,6 +710,9 @@ const newUsed=()=>S.nd.day===today()?S.nd.n:0;
 const newLeft=()=>Math.max(0,S.opt.newMax-newUsed());
 const srsSet=(h,ok)=>{const b=box(h);if(!S.srs[h]){S.nd={day:today(),n:newUsed()+1}}
  const nb=ok?Math.min(b+1,6):1;S.srs[h]={b:nb,d:ok?today()+IV[nb]:today()};save();stats();return nb};
+/* chuyển từ lịch ôn cũ (trước 15/12/2026): khi đó từ chưa thuộc làm đúng được giãn 2–4 ngày (hộp 2–3).
+   Nay từ chưa thuộc ôn mỗi ngày đến khi đủ 3 lần đúng, nên đưa các từ này về đến hạn ngay hôm nay */
+if(!S.mig16){Object.values(S.srs).forEach(e=>{if(e.b>=2&&e.b<4){e.b=1;if(e.d>today())e.d=today()}});S.mig16=1}
 const srsFail=h=>{if(!S.srs[h])S.nd={day:today(),n:newUsed()+1};if(!S.srs[h]||S.srs[h].b>1||S.srs[h].d>today()){S.srs[h]={b:1,d:today()};save();stats()}};
 
 /* stats */
