@@ -2221,7 +2221,9 @@ $("#bkOpen").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)retu
  const r=new FileReader();r.onload=()=>{$("#bkIn").value=String(r.result);bkPending=null;$("#bkLoad").textContent="Khôi phục";$("#bkLoad").click()};r.readAsText(f,"utf-8")};
 $("#bkCopy").onclick=async()=>{const code=await bkCode();try{await navigator.clipboard.writeText(code);bkF("Đã sao chép mã. Hãy dán vào ghi chú hoặc tin nhắn để cất giữ.",true)}catch(e){const o=$("#bkOut");o.value=code;o.hidden=false;o.focus();o.select();bkF("Không sao chép tự động được. Mã đã được chọn sẵn bên dưới, hãy sao chép thủ công.",false)}};
 let bkPending=null;
-$("#bkLoad").onclick=async()=>{if(bkPending){S={...S,...bkPending,opt:{...S.opt,...(bkPending.opt||{})},view:"hn"};delete S.exported;save();bkF("Đã khôi phục. Đang tải lại…",true);setTimeout(()=>location.reload(),600);return}
+$("#bkLoad").onclick=async()=>{if(bkPending){S={...S,...bkPending,opt:{...S.opt,...(bkPending.opt||{})},view:"hn"};delete S.exported;
+  /* dữ liệu được tính lại khi tải app: nếu bản sao lưu cũ không có thì bỏ bản của máy này để app chuyển đổi lại từ bản sao lưu */
+  ["mig16","gs","gpt"].forEach(k=>{if(!(k in bkPending))delete S[k]});save();bkF("Đã khôi phục. Đang tải lại…",true);setTimeout(()=>location.reload(),600);return}
  let o;try{o=await dec2($("#bkIn").value);if(!o||typeof o!=="object"||!o.srs)throw 0}catch(e){bkF(e&&e.message==="nozip"?"Trình duyệt này quá cũ, không đọc được mã nén. Hãy cập nhật trình duyệt hoặc dùng máy khác.":"Mã không hợp lệ. Hãy kiểm tra lại: mã bắt đầu bằng HTT1: hoặc HTT2:",false);return}
  const n=Object.keys(o.srs).length,when=o.exported?new Date(o.exported).toLocaleString("vi-VN"):"không rõ";bkPending=o;
  $("#bkLoad").textContent="Xác nhận khôi phục";$("#bkCancel").hidden=false;bkF(`Bản sao lưu lúc ${when}, có ${n} từ đã học${(o.packs||[]).length?`, ${o.packs.length} gói bài học`:""}${(o.cg||[]).filter(g=>!g.pk).length?`, ${o.cg.filter(g=>!g.pk).length} điểm ngữ pháp tự tạo`:""}. Tiến độ hiện tại trên máy này sẽ bị thay thế. Bấm “Xác nhận khôi phục” để tiếp tục.`,false)};
