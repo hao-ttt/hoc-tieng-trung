@@ -169,7 +169,7 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
       <textarea id="bkIn" rows="3" placeholder="…hoặc dán mã sao lưu vào đây" aria-label="Dán mã sao lưu"></textarea>
       <div class="ctl"><button id="bkLoad">Khôi phục</button><button id="bkCancel" hidden>Hủy</button></div>
       <div class="sofb" id="bkF"></div>
-      <p class="note" id="appVer" style="margin:8px 0 0">Phiên bản app: bản cài v44 (16/12/2026)</p>
+      <p class="note" id="appVer" style="margin:8px 0 0">Phiên bản app: bản cài v50 (16/12/2026)</p>
     </div>
     <div class="so" id="rsBox">
       <h2>Học lại từ đầu</h2>
@@ -433,7 +433,7 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
     <button data-b="do" aria-pressed="false">Đố bộ</button>
     <button data-b="lat" aria-pressed="false">Lật thẻ</button>
   </div>
-  <div id="bt-hoc"><p class="pyi dt">20 bộ thủ hay gặp nhất trong từ vựng HSK 1. Mỗi bộ gợi ý nghĩa của chữ chứa nó. Bấm vào chữ để nghe.</p><p class="note dt" style="margin:-8px 0 14px">Các câu “mẹo nhớ” ở đây và trong trò Ghép chữ giúp bạn dễ nhớ; một số là cách hiểu dân gian, không phải nguồn gốc thật của chữ.</p><div class="rcs" id="rcs"></div></div>
+  <div id="bt-hoc"><p class="pyi" id="rcsInfo"></p><p class="note dt" style="margin:-8px 0 14px">Các câu “mẹo nhớ” ở đây và trong trò Ghép chữ giúp bạn dễ nhớ; một số là cách hiểu dân gian, không phải nguồn gốc thật của chữ.</p><div class="rcs" id="rcs"></div></div>
   <div id="bt-g" class="btg" hidden></div>
 </section>
 
@@ -505,9 +505,9 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
 
     <details><summary>Tự học với app: đã có gì, cần bù gì</summary>
       <h3>App đã có</h3>
-      <ul><li>Đủ khoảng 2000 từ cấp 1–4 (sau khi nhập gói HSK 2, 3 và 4), có lịch ôn ngắt quãng.</li>
-      <li>Ngữ pháp kèm ví dụ, luyện sắp xếp câu và luyện gõ.</li>
-      <li>Thanh điệu, vần, luyện đọc to theo mẫu; bộ thủ và trò chơi nhớ chữ.</li>
+      <ul><li>Đủ khoảng 2000 từ cấp 1–4 (sau khi nhập gói HSK 2, 3 và 4), có lịch ôn giãn cách cho cả từ vựng và ngữ pháp (xem mục “Lịch ôn trong app”).</li>
+      <li>Ngữ pháp kèm ví dụ, luyện sắp xếp câu và luyện gõ (từ chưa học trong câu có gợi ý pinyin).</li>
+      <li>Thanh điệu, vần, luyện đọc to theo mẫu; bộ thủ hiện dần theo các từ HSK 1 bạn đã học (gồm cả bộ phận như 尔 trong 你) và trò chơi nhớ chữ.</li>
       <li>Thi thử HSK 1, 2, 3, 4 có giải thích từng câu.</li></ul>
       <h3>Cần bù thêm</h3>
       <ul><li><b>Nghe giọng người thật:</b> phần Nghe trong app dùng giọng đọc của máy, đều và chậm hơn đề thật. Nghe thêm đề mẫu chính thức, video hoặc podcast cho người mới học.</li>
@@ -520,17 +520,22 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
       <h3>📚 Từ vựng</h3>
       <ul><li><b>Học từ mới:</b> mỗi từ làm trắc nghiệm đúng 3 lần rồi gõ pinyin đúng 1 lần là học xong. Làm sai không bị đếm lại, từ đó được hỏi lại sau vài câu. Học xong thì từ được hẹn ôn vào <b>ngày mai</b>.</li>
       <li><b>Từ đến hạn:</b> từ có ngày hẹn ôn là hôm nay hoặc đã qua. Mỗi từ đến hạn chỉ hỏi 1 lần trong lượt ôn.</li>
-      <li><b>Đúng ngay lần đầu:</b> được tính 1 lần đúng. Từ chưa thuộc được hẹn ôn lại <b>ngày mai</b>. Đủ 3 lần đúng (thường là 3 ngày ôn) thì vào danh sách <b>đã thuộc</b>, hẹn ôn sau <b>7 ngày</b>.</li>
+      <li><b>Dạng câu ôn:</b> mỗi ngày, mỗi từ được hỏi ngẫu nhiên một dạng: trắc nghiệm, chọn thanh điệu (chỉ với từ ngắn, không có biến điệu) hoặc gõ pinyin; thứ tự các câu cũng lộn xộn. Riêng từ đã đúng 2 lần mà chưa gõ lần nào thì được hỏi gõ pinyin.</li>
+      <li><b>Thanh điệu có được tính không:</b> có. Chọn đúng thanh điệu ngay lần đầu được tính 1 lần đúng (ghi vào nhóm trắc nghiệm, ví dụ “trắc nghiệm 2, trong đó thanh điệu 1, gõ 0”). Tuy vậy vẫn cần ít nhất 1 lần gõ pinyin mới thuộc.</li>
+      <li><b>Từ không hỏi thanh điệu:</b> từ có 不 hoặc 一 (đổi thanh khi đọc, như 不客气 ghi bù nhưng đọc bú), từ có hai thanh 3 liền nhau (như 你好 ghi nǐ hǎo nhưng đọc ní hǎo), và từ dài hơn 3 chữ (các phương án quá giống nhau). Những từ này vẫn được ôn bằng trắc nghiệm và gõ pinyin.</li>
+      <li><b>Đúng ngay lần đầu:</b> được tính 1 lần đúng. Từ chưa thuộc được hẹn ôn lại <b>ngày mai</b>. Đủ 3 lần đúng, trong đó <b>có ít nhất 1 lần gõ pinyin</b> (thường là 3 ngày ôn), thì vào danh sách <b>đã thuộc</b>, hẹn ôn sau <b>7 ngày</b>.</li>
       <li><b>Sai lần đầu:</b> trắc nghiệm thì chọn lại đến khi đúng (không hiện đáp án); gõ pinyin thì hiện đáp án và phải gõ lại cho đúng. Lần đúng sau đó không được tính, từ hẹn ôn lại <b>ngày mai</b>, số lần đúng trước đó vẫn giữ.</li>
-      <li><b>Từ đã thuộc khi đến hạn:</b> đúng ngay thì giãn tiếp <b>7 → 15 → 30 ngày</b>, sau đó cứ 30 ngày ôn một lần. Sai lần đầu thì ra khỏi danh sách đã thuộc, ôn lại hằng ngày và đúng lại 3 lần từ đầu.</li></ul>
+      <li><b>Từ đã thuộc khi đến hạn:</b> đúng ngay thì giãn tiếp <b>7 → 15 → 30 ngày</b>, sau đó cứ 30 ngày ôn một lần. Sai lần đầu thì ra khỏi danh sách đã thuộc, ôn lại hằng ngày và đúng lại 3 lần từ đầu.</li>
+      <li><b>Ô Cách hỏi:</b> khi chọn “Từ đến hạn”, ô này khóa ở “Ngẫu nhiên (trắc nghiệm, thanh điệu, gõ)” vì app tự chọn dạng câu.</li>
+      <li><b>Trạng thái từ ở tab Thẻ từ:</b> <i>đang ôn</i> = đến hạn hôm nay; <i>đã thuộc</i> = đã vào danh sách đã thuộc; <i>đang học</i> = đã học, chưa thuộc, chưa đến hạn; <i>từ mới hôm nay</i> = các từ sẽ học hôm nay; <i>chưa học</i> = còn lại.</li></ul>
       <p style="margin:6px 0 4px"><b>Ví dụ một từ học hôm nay (ngày 0):</b></p>
       <div class="sktbl skex" role="table" aria-label="Ví dụ lịch ôn một từ">
         <div class="skr skh" role="row"><span role="columnheader">Ngày</span><span role="columnheader">Kết quả</span><span role="columnheader">Tiến độ</span><span role="columnheader">Hẹn ôn</span></div>
         <div class="skr" role="row"><span role="cell"><b>Ngày 0</b></span><span role="cell">Học xong ở “Học từ mới”</span><span role="cell">0/3</span><span role="cell">ngày 1</span></div>
-        <div class="skr" role="row"><span role="cell"><b>Ngày 1</b></span><span role="cell">Đúng ngay</span><span role="cell">1/3</span><span role="cell">ngày 2</span></div>
-        <div class="skr" role="row"><span role="cell"><b>Ngày 2</b></span><span role="cell">Sai, chọn lại mới đúng</span><span role="cell">không tính, vẫn 1/3</span><span role="cell">ngày 3</span></div>
-        <div class="skr" role="row"><span role="cell"><b>Ngày 3</b></span><span role="cell">Đúng ngay</span><span role="cell">2/3</span><span role="cell">ngày 4</span></div>
-        <div class="skr" role="row"><span role="cell"><b>Ngày 4</b></span><span role="cell">Đúng ngay</span><span role="cell">3/3 · đã thuộc</span><span role="cell">ngày 11 (sau 7 ngày)</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 1</b></span><span role="cell">Trắc nghiệm, đúng ngay</span><span role="cell">1/3</span><span role="cell">ngày 2</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 2</b></span><span role="cell">Thanh điệu, sai, chọn lại mới đúng</span><span role="cell">không tính, vẫn 1/3</span><span role="cell">ngày 3</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 3</b></span><span role="cell">Thanh điệu, đúng ngay</span><span role="cell">2/3</span><span role="cell">ngày 4</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 4</b></span><span role="cell">Gõ pinyin, đúng ngay</span><span role="cell">3/3 · đã thuộc</span><span role="cell">ngày 11 (sau 7 ngày)</span></div>
         <div class="skr" role="row"><span role="cell"><b>Ngày 11</b></span><span role="cell">Đúng ngay</span><span role="cell">vẫn đã thuộc</span><span role="cell">ngày 26 (sau 15 ngày)</span></div>
         <div class="skr" role="row"><span role="cell"><b>Ngày 26</b></span><span role="cell">Sai lần đầu</span><span role="cell">ra khỏi đã thuộc, về 0/3</span><span role="cell">ngày 27, ôn hằng ngày lại</span></div>
       </div>
@@ -540,7 +545,14 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
       <li><b>Đúng ngay lần đầu vào ngày đến hạn:</b> giãn lịch ôn <b>2 → 4 → 7 → 15 → 30 ngày</b>. Đúng qua 3 lần ôn ở 3 ngày khác nhau là <b>✓ đã nắm</b>.</li>
       <li><b>Sai lần đầu ở một câu:</b> điểm đó quay về ôn lại <b>ngày mai</b> và đếm lại từ đầu, kể cả điểm đã nắm. Xếp hay gõ lại cho đúng sau đó thì không được tính.</li>
       <li><b>Luyện thêm khi chưa đến hạn:</b> đúng thì lịch không đổi; sai lần đầu thì điểm đó được hẹn ôn ngày mai.</li></ul>
+      <ul><li><b>Luyện “Các điểm đã học”:</b> lấy câu từ mọi điểm đã học, ưu tiên điểm đến hạn, rồi điểm chưa luyện, điểm đang luyện; điểm đã nắm ít được hỏi nhất.</li>
+      <li><b>Luyện gõ mẫu câu:</b> từ nào trong câu bạn chưa học thì có gợi ý pinyin và nghĩa (không hiện chữ Hán).</li></ul>
       <p class="note" style="margin:4px 0 0">Ví dụ: ngày 1 luyện lần đầu → ngày 2 đúng (ôn đúng 1/3, hẹn ngày 4) → ngày 4 đúng (2/3, hẹn ngày 8) → ngày 8 đúng (3/3, đã nắm, hẹn ngày 15).</p>
+      <h3>🧩 Các bài khác có ảnh hưởng lịch ôn không</h3>
+      <ul><li><b>Kiểm tra “Tất cả từ”:</b> chỉ để luyện thêm, làm đúng không đổi lịch. Làm sai một từ đã học thì từ đó được đưa vào ôn ngay hôm nay; làm sai từ chưa học thì không ảnh hưởng gì.</li>
+      <li><b>Kiểm tra “Từ đã học lâu”:</b> đúng ngay lần đầu được cộng vào số lần đúng (giống ôn đến hạn); làm sai thì từ đó được đưa vào ôn ngay hôm nay (nếu là từ đã thuộc thì ra khỏi danh sách đã thuộc và đếm lại từ 0/3).</li>
+      <li><b>Thi thử:</b> không ảnh hưởng gì đến lịch ôn và trạng thái của từ hay ngữ pháp.</li>
+      <li><b>Thẻ từ, trò chơi, phát âm:</b> không ảnh hưởng lịch ôn.</li></ul>
     </details>
     <details><summary>Lịch học gợi ý</summary>
       <ul><li><b>Mỗi ngày:</b> làm hết nhiệm vụ trong tab Hôm nay (ôn từ, học từ mới, ngữ pháp, phát âm). Đều đặn quan trọng hơn học dồn.</li>
@@ -714,7 +726,7 @@ const srsSet=(h,ok)=>{const b=box(h);if(!S.srs[h]){S.nd={day:today(),n:newUsed()
 /* chuyển từ lịch ôn cũ (trước 15/12/2026): khi đó từ chưa thuộc làm đúng được giãn 2–4 ngày (hộp 2–3).
    Nay từ chưa thuộc ôn mỗi ngày đến khi đủ 3 lần đúng, nên đưa các từ này về đến hạn ngay hôm nay */
 if(!S.mig16||!S.mig16b){Object.values(S.srs).forEach(e=>{if(e.b>=2&&e.b<4){e.b=1;if(e.d>today())e.d=today()}});S.mig16=1;S.mig16b=1}
-const srsFail=h=>{if(!S.srs[h])S.nd={day:today(),n:newUsed()+1};if(!S.srs[h]||S.srs[h].b>1||S.srs[h].d>today()){S.srs[h]={b:1,d:today()};save();stats()}};
+const srsFail=h=>{if(S.cnt&&S.srs[h]&&S.srs[h].b>=4)delete S.cnt[h];if(!S.srs[h])S.nd={day:today(),n:newUsed()+1};if(!S.srs[h]||S.srs[h].b>1||S.srs[h].d>today()){S.srs[h]={b:1,d:today()};save();stats()}};
 
 /* stats */
 const stats=()=>{const k=W.filter(w=>box(w.h)>=4).length,l=W.filter(w=>box(w.h)>0&&box(w.h)<4).length;
@@ -747,6 +759,477 @@ const stSync=()=>{const nw=new Set(newList().map(w=>w.h)),n={all:0};W.filter(inT
 const build=keep=>{const cur=deck[idx],nw=stSync(),f=S.opt.cardSt||"all";deck=W.filter(w=>inTopic(w)&&(f==="all"||wSt(w,nw)===f));
  idx=keep&&cur?Math.max(0,deck.indexOf(cur)):0;flipped=false;draw()};
 const boxes=b=>`<div class="boxes" aria-label="Hộp ${b}/6">${[1,2,3,4,5,6].map(i=>`<i class="${i<=b?"on":""}"></i>`).join('')}</div>`;
+/* cấu tạo chữ HSK 1: chữ|bộ thủ|các thành phần (nguồn tách chữ: Make Me a Hanzi, đã chỉnh tay) */
+const CBD=new Map(`你|亻|亻尔
+好|女|女子
+谢|讠|讠射
+不|一|
+客|宀|宀各
+气|气|
+再|冂|一冉
+见|见|冂儿
+对|寸|又寸
+起|走|走己
+没|氵|氵殳
+关|丷|丷天
+系|糸|丿糸
+请|讠|讠青
+喂|口|口畏
+我|戈|扌戈
+他|亻|亻也
+她|女|女也
+们|亻|亻门
+朋|月|月月
+友|又|又
+同|口|凡口
+学|子|⺍冖子
+老|老|耂匕
+师|巾|刂帀
+生|生|
+医|匸|匸矢
+先|儿|土儿
+小|小|
+姐|女|女且
+人|人|
+名|口|夕口
+字|子|宀子
+爸|父|父巴
+妈|女|女马
+儿|儿|
+子|子|
+女|女|
+家|宀|宀豕
+一|一|
+二|二|一一
+三|一|一二
+四|囗|囗儿
+五|二|
+六|八|亠八
+七|一|
+八|八|
+九|乙|
+十|十|
+今|人|人
+天|大|一大
+明|日|日月
+昨|日|日乍
+年|干|
+月|月|
+号|口|口丂
+星|日|日生
+期|月|其月
+现|王|王见
+在|土|才土
+点|灬|占灬
+分|刀|八刀
+钟|钅|钅中
+时|日|日寸
+候|亻|亻矦
+上|一|
+午|十|
+中|丨|口丨
+下|一|
+岁|山|山夕
+雨|雨|
+吃|口|口乞
+喝|口|口曷
+水|水|
+茶|艹|艹人木
+米|米|
+饭|饣|饣反
+菜|艹|艹采
+果|木|田木
+苹|艹|艹平
+杯|木|木不
+店|广|广占
+是|日|日疋
+有|月|月
+去|厶|土厶
+来|木|
+回|囗|囗口
+看|目|手目
+听|口|口斤
+说|讠|讠兑
+读|讠|讠卖
+写|冖|冖与
+做|亻|亻故
+买|大|乛头
+习|冫|
+工|工|
+作|亻|亻乍
+喜|口|壴口
+欢|欠|又欠
+爱|爫|爫冖友
+想|心|相心
+会|人|人云
+能|⺼|厶月匕匕
+叫|口|口丩
+认|讠|讠人
+识|讠|讠只
+住|亻|亻主
+睡|目|目垂
+觉|见|⺍冖见
+开|廾|一廾
+坐|土|从土
+打|扌|扌丁
+电|曰|
+话|讠|讠舌
+大|大|
+多|夕|夕夕
+少|小|小丿
+冷|冫|冫令
+热|灬|执灬
+高|高|亠口冋
+兴|八|⺍一八
+漂|氵|氵票
+亮|亠|亠口冖几
+国|囗|囗玉
+北|匕|
+京|亠|亠口小
+校|木|木交
+院|阝|阝完
+商|口|亠丷冏
+火|火|
+车|车|
+站|立|立占
+里|里|田土
+汉|氵|氵又
+语|讠|讠吾
+书|丨|
+钱|钅|钅戋
+东|一|
+西|西|
+衣|衣|
+服|月|月卩又
+桌|木|卓木
+椅|木|木奇
+脑|⺼|月亠凶
+视|见|礻见
+影|彡|景彡
+出|凵|屮凵
+租|禾|禾且
+飞|飞|
+机|木|木几
+猫|犭|犭苗
+狗|犭|犭句
+很|彳|彳艮
+太|大|大丶
+都|阝|者阝
+和|口|禾口
+的|白|白勺
+了|亅|
+吗|口|口马
+呢|口|口尼
+这|辶|辶文
+那|阝|阝
+个|丨|人丨
+本|木|木一
+块|土|土夬
+些|二|此二
+什|亻|亻十
+么|丿|丿厶
+谁|讠|讠隹
+哪|口|口那
+几|几|
+怎|心|乍心
+样|木|木羊
+吧|口|口巴
+白|白|
+百|白|一白
+半|十|丷牛
+包|勹|勹巳
+边|辶|辶力
+病|疒|疒丙
+要|覀|覀女
+唱|口|口昌
+超|走|走召
+市|巾|亠巾
+穿|穴|穴牙
+到|刂|至刂
+第|⺮|⺮弟
+弟|弓|丷弓
+房|户|户方
+间|门|门日
+非|非|
+常|巾|尚巾
+歌|欠|哥欠
+哥|口|可可
+给|纟|纟合
+公|八|八厶
+司|口|口
+贵|贝|中一贝
+还|辶|辶不
+孩|子|子亥
+玩|王|王元
+后|口|口
+鸡|鸟|又鸟
+蛋|虫|疋虫
+件|亻|亻牛
+饺|饣|饣交
+得|彳|彳旦寸
+可|口|丁口
+以|人|人
+课|讠|讠果
+口|口|
+两|一|一冂从
+零|雨|雨令
+卖|十|十买
+忙|忄|忄亡
+事|亅|
+妹|女|女未
+面|面|
+条|木|夂木
+男|田|田力
+您|心|你心
+牛|牛|
+奶|女|女乃
+士|士|
+便|亻|亻更
+宜|宀|宀且
+床|广|广木
+千|十|丿十
+前|刂|丷一刖
+问|门|门口
+日|日|
+班|王|王刂王
+手|手|
+它|宀|宀匕
+外|夕|夕卜
+晚|日|日免
+题|页|是页
+新|斤|亲斤
+休|亻|亻木
+息|心|自心
+雪|雨|雨彐
+也|乚|
+元|儿|二儿
+早|日|日十
+找|扌|扌戈
+真|目|直几
+正|止|一止
+只|口|口八
+知|矢|矢口
+道|辶|辶首
+文|文|`.split("\n").map(l=>{const [c,r,p]=l.split("|");return[c,{r,p:[...(p||"")]}]}));
+const NMD=new Map(`⺍|tiểu (biến thể)|nhỏ
+⺮|trúc|tre
+⺼|nhục (月)|thịt, cơ thể
+一|nhất|một
+丁|đinh|cái đinh
+丂|khảo|hơi thở bị cản
+不|bất|không
+与|dữ|và, cho
+且|thả|vả lại
+丙|bính|can Bính
+丨|cổn|nét sổ
+丩|củ|quấn vào nhau
+中|trung|giữa
+丶|chủ|nét chấm
+丷|bát (biến thể)|tám, tách ra
+主|chủ|chủ
+丿|phiệt|nét phẩy
+乃|nãi|là, bèn
+乍|sạ|chợt
+乙|ất|can Ất
+乚|ất (biến thể)|nét móc
+乛|ất (biến thể)|nét gập
+乞|khất|xin
+也|dã|cũng
+买|mãi|mua
+亅|quyết|nét móc
+二|nhị|hai
+云|vân|mây; nói
+亠|đầu|nắp, đầu
+亡|vong|mất
+交|giao|giao, qua lại
+亥|hợi|chi Hợi
+亲|thân|thân thiết
+人|nhân|người
+亻|nhân đứng|người
+从|tùng|theo
+令|lệnh|ra lệnh
+你|nhĩ|bạn
+儿|nhân đi|chân người
+元|nguyên|đầu, gốc
+免|miễn|miễn, tránh
+兑|đoài|đổi
+八|bát|tám, tách ra
+其|kỳ|cái đó
+冂|quynh|vùng biên, khung
+冉|nhiễm|rủ xuống
+冋|quynh|khung có miệng
+冏|quýnh|cửa sổ sáng
+冖|mịch|khăn trùm
+冫|băng|nước đá
+几|kỷ|cái bàn nhỏ
+凡|phàm|bình thường
+凵|khảm|há miệng, hố
+凶|hung|dữ
+刀|đao|con dao
+刂|đao đứng|con dao
+刖|nguyệt|chặt chân
+力|lực|sức
+勹|bao|bọc
+勺|chước|cái muôi
+匕|chủy|cái thìa
+匸|hễ|che giấu
+十|thập|mười
+卓|trác|cao, vượt
+卖|mại|bán
+卜|bốc|bói
+占|chiếm|chiếm; xem bói
+卩|tiết|đốt tre, con dấu
+厶|khư|riêng tư
+又|hựu|tay; lại
+友|hữu|bạn
+反|phản|ngược lại
+口|khẩu|miệng
+句|cú|câu
+只|chỉ|chỉ
+召|triệu|gọi
+可|khả|có thể
+各|các|mỗi
+合|hợp|hợp
+吾|ngô|ta
+哥|ca|anh
+囗|vi|vây quanh
+土|thổ|đất
+垂|thùy|rủ xuống
+士|sĩ|người học, kẻ sĩ
+壴|trú|cái trống
+夂|truy|đi chậm
+夕|tịch|buổi tối
+大|đại|to lớn
+天|thiên|trời
+夬|quyết|quyết đoán
+头|đầu|đầu
+奇|kỳ|lạ
+女|nữ|phụ nữ
+子|tử|con
+宀|miên|mái nhà
+完|hoàn|xong
+寸|thốn|tấc; bàn tay
+射|xạ|bắn
+小|tiểu|nhỏ
+尔|nhĩ|ngươi
+尚|thượng|còn, coi trọng
+尼|ni|ni cô
+屮|triệt|mầm cây
+山|sơn|núi
+工|công|công việc
+己|kỷ|mình
+巳|tỵ|chi Tỵ
+巴|ba|mong, dính
+巾|cân|khăn
+帀|táp|vòng quanh
+干|can|khô; can dự
+平|bình|bằng phẳng
+广|nghiễm|mái che
+廾|củng|chắp hai tay
+弓|cung|cây cung
+弟|đệ|em trai
+彐|ký|đầu con nhím
+彡|sam|lông dài, vẻ đẹp
+彳|xích|bước chân trái
+心|tâm|tim, lòng
+忄|tâm đứng|tim, lòng
+戈|qua|cây giáo
+戋|tiên|nhỏ, ít
+户|hộ|cửa một cánh
+手|thủ|tay
+扌|thủ đứng|tay
+才|tài|tài năng
+执|chấp|cầm
+故|cố|cũ, cố ý
+文|văn|văn, chữ
+斤|cân|cái rìu
+方|phương|vuông, hướng
+日|nhật|mặt trời, ngày
+旦|đán|sáng sớm
+昌|xương|thịnh vượng
+是|thị|là
+景|cảnh|cảnh
+曰|viết|nói
+更|canh|thêm, càng
+曷|hạt|sao, gì
+月|nguyệt|mặt trăng
+木|mộc|cây, gỗ
+未|vị|chưa
+果|quả|quả
+欠|khiếm|há miệng, thiếu
+止|chỉ|dừng
+此|thử|này
+殳|thù|binh khí
+气|khí|hơi
+水|thủy|nước
+氵|thủy (ba chấm)|nước
+火|hỏa|lửa
+灬|hỏa (bốn chấm)|lửa
+爫|trảo|móng vuốt, tay
+父|phụ|cha
+牙|nha|răng
+牛|ngưu|trâu bò
+犭|khuyển|con vật
+玉|ngọc|ngọc
+王|vương|vua; ngọc
+生|sinh|sống, sinh ra
+田|điền|ruộng
+畏|úy|sợ
+疋|sơ|chân
+疒|nạch|bệnh tật
+白|bạch|trắng
+目|mục|mắt
+直|trực|thẳng
+相|tương|lẫn nhau
+矢|thỉ|mũi tên
+矦|hầu|tước hầu
+礻|thị|thần, cúng bái
+票|phiếu|vé
+禾|hòa|lúa
+穴|huyệt|hang, lỗ
+立|lập|đứng
+米|mễ|gạo
+糸|mịch|sợi tơ
+纟|mịch (giản thể)|sợi tơ
+羊|dương|con dê
+老|lão|già
+耂|lão (biến thể)|già
+者|giả|người
+自|tự|tự mình; mũi
+至|chí|đến
+舌|thiệt|lưỡi
+艮|cấn|cứng, dừng
+艹|thảo|cỏ
+苗|miêu|mầm
+虫|trùng|sâu bọ
+衣|y|áo
+西|tây|phía tây
+覀|á|che đậy
+见|kiến|nhìn thấy
+讠|ngôn|lời nói
+豕|thỉ|con lợn
+贝|bối|vỏ sò, tiền
+走|tẩu|đi, chạy
+车|xa|xe
+辶|sước|bước đi
+那|na|kia
+采|thải|hái
+里|lý|làng; trong
+钅|kim|kim loại
+门|môn|cửa
+阝|phụ / ấp|đồi, thành ấp
+隹|chuy|chim đuôi ngắn
+雨|vũ|mưa
+青|thanh|xanh
+非|phi|không phải
+面|diện|mặt
+页|hiệt|đầu, trang
+飞|phi|bay
+饣|thực|ăn
+首|thủ|đầu
+马|mã|ngựa
+高|cao|cao
+鸟|điểu|chim`.split("\n").map(l=>{const [g,h,v]=l.split("|");return[g,{h,v}]}));
 const draw=()=>{const c=$("#card");
  if(!deck.length){
   c.innerHTML=`<div><div class="big hz">空</div><div class="vi">Không có từ nào ở trạng thái này.</div><div class="hv">Hãy chọn trạng thái hoặc cấp độ khác.</div></div>`;return}
@@ -774,22 +1257,28 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const oldList=()=>W.filter(w=>box(w.h)>=3&&!isDue(w.h));
 const qCounts=()=>{const o=$("#qsrcS").options,n={due:dueList().length,new:newList().length,old:oldList().length},L={all:"Tất cả từ",due:"Từ đến hạn",new:"Từ mới hôm nay",old:"Từ đã học lâu"};[...o].forEach(x=>x.textContent=L[x.value]+(x.value in n?` (${n[x.value]})`:""))};
 const newQuiz=()=>{if(!["all","due","new","old"].includes(S.qsrc))S.qsrc="all";const p=pool(),due=S.qsrc!=="all";const src=S.qsrc==="due"?dueList():S.qsrc==="new"?newList():S.qsrc==="old"?oldList():p;
- $("#qsrcS").value=S.qsrc;$("#modeS").value=mode;qCounts();
- $("#qbest").textContent=due?"":`Kỷ lục ở kiểu bài này: ${S.bests[mode]||0}/10`;$("#mcRow").hidden=S.qsrc!=="new";if(S.qsrc==="new")$("#qbest").textContent="Học từ mới: buổi học chạy đến khi bạn nhớ hết mọi từ. Từ làm sai sẽ quay lại sau vài câu.";if(S.qsrc==="due")$("#qbest").textContent=`Ôn từ cũ: đi 1 vòng. Trả lời sai thì làm lại đến khi đúng (trắc nghiệm không hiện đáp án, gõ pinyin có hiện đáp án), nhưng chỉ lần đúng ngay từ đầu mới được tính. Đúng tổng cộng 3 lần (tính cả trắc nghiệm lẫn gõ pinyin, cộng dồn qua các lần ôn) thì từ được đưa vào danh sách đã thuộc.`;if(S.qsrc==="old")$("#qbest").textContent="Kiểm tra các từ đã học lâu (hộp 3 trở lên, chưa đến hạn ôn). Làm sai từ nào thì từ đó được đưa vào “Ôn từ đến hạn”.";qOld=[0,0];$("#topics2").hidden=due;qDone=0;
+ $("#qsrcS").value=S.qsrc;{const m=$("#modeS");let a=m.querySelector("option[value=auto]");if(S.qsrc==="due"){if(!a){a=document.createElement("option");a.value="auto";a.textContent="Ngẫu nhiên (trắc nghiệm, thanh điệu, gõ)";m.prepend(a)}m.value="auto";m.disabled=true}else{if(a)a.remove();m.disabled=false;m.value=mode}}qCounts();
+ $("#qbest").textContent=due?"":`Kỷ lục ở kiểu bài này: ${S.bests[mode]||0}/10`;$("#mcRow").hidden=S.qsrc!=="new";if(S.qsrc==="new")$("#qbest").textContent="Học từ mới: buổi học chạy đến khi bạn nhớ hết mọi từ. Từ làm sai sẽ quay lại sau vài câu.";if(S.qsrc==="due")$("#qbest").textContent=`Ôn từ cũ: đi 1 vòng. Trả lời sai thì làm lại đến khi đúng (trắc nghiệm không hiện đáp án, gõ pinyin có hiện đáp án), nhưng chỉ lần đúng ngay từ đầu mới được tính. Mỗi từ được hỏi ngẫu nhiên bằng trắc nghiệm, thanh điệu hoặc gõ pinyin, thứ tự lộn xộn. Đúng tổng cộng 3 lần, trong đó có ít nhất 1 lần gõ pinyin, thì từ được đưa vào danh sách đã thuộc.`;if(S.qsrc==="old")$("#qbest").textContent="Kiểm tra các từ đã học lâu (hộp 3 trở lên, chưa đến hạn ôn). Làm sai từ nào thì từ đó được đưa vào “Ôn từ đến hạn”.";qOld=[0,0];$("#topics2").hidden=due;qDone=0;
  if(!src.length){Q=[];$("#quiz").innerHTML=`<div class="qbox done"><b class="hz">棒</b><p>${S.qsrc==="due"?"Không còn từ nào đến hạn ôn hôm nay.":S.qsrc==="old"?"Chưa có từ nào học lâu để kiểm tra. Từ sẽ xuất hiện ở đây khi lên hộp 3 trở lên.":"Đã học đủ từ mới hôm nay."}</p><button class="ok" id="toAll">Kiểm tra với tất cả từ</button></div>`;$("#toAll").onclick=()=>{S.qsrc="all";save();newQuiz()};return}
  qi=0;score=0;qWrong=[];
  qKnown=[];
  if(S.qsrc==="new"){sess={all:[...src],done:new Set(),fail:new Set(),queue:shuffle(src)};Q=[];sNext();drawQ();return}
- sess=null;Q=(S.qsrc==="due"?shuffle(src):shuffle(src).slice(0,10)).map(w=>mkQ(w,S.qsrc==="all"?p:W));if(mode==="mix")Q.sort((a,b)=>(a.t==="type")-(b.t==="type"));drawQ()};
+ sess=null;Q=(S.qsrc==="due"?shuffle(src):shuffle(src).slice(0,10)).map(w=>mkQ(w,S.qsrc==="all"?p:W));if(mode==="mix"&&S.qsrc!=="due")Q.sort((a,b)=>(a.t==="type")-(b.t==="type"));drawQ()};
 /* buổi học: xoay vòng đến khi nhớ hết mọi từ */
 const MIX=["hz2vi","vi2hz","ear","type","type"];
 /* dạng nghe chọn thanh điệu: chỉ dùng cho từ không có biến điệu dễ gây nhầm */
 const tSeq=p=>[...p.normalize("NFC")].filter(c=>TM[c]).map(c=>TM[c][1]);
 const toneOk=w=>{const t=tSeq(w.p);return t.length&&t.length<=3&&!/[不一]/.test(w.h)&&!t.some((x,i)=>x===3&&t[i+1]===3)};
 let sess=null;
-const mkQ=(w,p)=>{const L=mode==="mix"&&S.qsrc==="due"&&toneOk(w)?[...MIX,"tone"]:MIX,LC=L.filter(x=>x!=="type");
+/* Ôn từ đến hạn: mỗi từ được hỏi ngẫu nhiên một trong ba dạng (trắc nghiệm, thanh điệu, gõ pinyin), thứ tự trong lượt cũng ngẫu nhiên.
+   Riêng từ chưa thuộc đã đúng 2 lần mà chưa gõ lần nào thì hỏi gõ pinyin, vì cần ít nhất 1 lần gõ mới thuộc. */
+const MCQ=["hz2vi","vi2hz","ear"],rnd=a=>a[Math.floor(Math.random()*a.length)];
+const dueType=w=>{const c=S.cnt[w.h]||{};
+ if(box(w.h)<4&&cTot(c)>=KN-1&&!(c.ty>0))return"type";
+ const k=rnd(toneOk(w)?["mc","tone","type"]:["mc","type"]);return k==="mc"?rnd(MCQ):k};
+const mkQ=(w,p)=>{const L=MIX,LC=L.filter(x=>x!=="type");
  /* Học từ mới: trắc nghiệm trước, đúng đủ 3 lần thì sang gõ pinyin; gõ đúng 1 lần là xong từ đó */
- const t=S.qsrc==="new"?((S.mc[w.h]||0)>=3?"type":["hz2vi","vi2hz","ear","hz2py"].includes(mode)?mode:LC[Math.floor(Math.random()*LC.length)]):mode!=="mix"?mode:L[Math.floor(Math.random()*L.length)];return{w,t,topts:t==="tone"?toneOpts(w):null,opts:shuffle([w,...shuffle(p.filter(x=>x!==w&&x.v!==w.v&&x.p!==w.p&&x.h!==w.h)).slice(0,3)])}};
+ const t=S.qsrc==="due"?dueType(w):S.qsrc==="new"?((S.mc[w.h]||0)>=3?"type":["hz2vi","vi2hz","ear","hz2py"].includes(mode)?mode:LC[Math.floor(Math.random()*LC.length)]):mode!=="mix"?mode:L[Math.floor(Math.random()*L.length)];return{w,t,topts:t==="tone"?toneOpts(w):null,opts:shuffle([w,...shuffle(p.filter(x=>x!==w&&x.v!==w.v&&x.p!==w.p&&x.h!==w.h)).slice(0,3)])}};
 const sNext=()=>{const rem=sess.queue.filter(w=>!sess.done.has(w.h));if(!rem.length)return false;
  let w=rem[0];const last=Q.length?Q[Q.length-1].w:null;if(rem.length>1&&w===last)w=rem[1];
  sess.queue=[...sess.queue.filter(x=>x!==w),w];Q.push(mkQ(w,W));return true};
@@ -798,9 +1287,10 @@ const qHead=extra=>sess?`<div class="qhead"><span>Đã nhớ ${sess.done.size}/$
 let qDone=0,qOld=[0,0],qm="hz2vi",qKnown=[];S.cnt=S.cnt||{};
 const KN=3;const cTot=c=>(c.mc||0)+(c.ty||0);
 /* ôn từ cũ: cộng dồn số lần đúng; trắc nghiệm >5 hoặc gõ >3 thì đưa vào “đã thuộc” */
-const countOld=w=>{const c=S.cnt[w.h]||{mc:0,ty:0};if(qm==="type")c.ty++;else c.mc++;S.cnt[w.h]=c;
+const countOld=w=>{const c=S.cnt[w.h]||{mc:0,ty:0};if(qm==="type")c.ty++;else c.mc++;if(qm==="tone")c.tn=(c.tn||0)+1;S.cnt[w.h]=c;
+ if(cTot(c)>=KN&&!(c.ty>0)&&box(w.h)<4){save();return` · Đã đúng ${cTot(c)} lần nhưng chưa gõ pinyin lần nào: cần gõ đúng 1 lần nữa mới vào danh sách đã thuộc.`}
  if(cTot(c)>=KN&&box(w.h)<4){S.srs[w.h]={b:4,d:today()+IV[4]};qKnown.push(w);save();stats();return" · Đủ số lần đúng: đã đưa vào danh sách đã thuộc!"}
- save();return` · Đã đúng ${cTot(c)}/${KN} lần (trắc nghiệm ${c.mc}, gõ ${c.ty})`};S.seen=S.seen||{};
+ save();return` · Đã đúng ${cTot(c)}/${KN} lần (trắc nghiệm ${c.mc}${c.tn?`, trong đó thanh điệu ${c.tn}`:""}, gõ ${c.ty})${c.ty>0?"":" · cần ít nhất 1 lần gõ"}`};S.seen=S.seen||{};
 const hit=w=>{score++;markDay();if(S.qsrc==="all")return"";if(S.qsrc==="old"){qOld[0]++;return" · Vẫn nhớ tốt!"+countOld(w)}
  if(S.qsrc==="due"){delete S.mc[w.h];qDone++;if(box(w.h)>=4)srsSet(w.h,true);else{S.srs[w.h]={b:1,d:today()+1};save();stats()}return" · Đúng ngay lần đầu, được tính."+countOld(w)}
  const fin=()=>{delete S.mc[w.h];srsSet(w.h,true);qDone++;if(sess){sess.done.add(w.h);if(sess.fail.has(w.h)){S.srs[w.h]={b:1,d:today()+1};save();stats()}}};
@@ -1169,7 +1659,16 @@ const CH=`你|nǐ|bạn|亻
 个|gè|cái|人`.split("\n").map(l=>{const [c,p,v,r,a]=l.split("|");return{c,p,v,r:[...r],a:[...(a||"")]}});
 const mem=s=>CH.filter(x=>x.r.includes(s));
 const notHas=s=>CH.filter(x=>!x.r.includes(s)&&!x.a.includes(s));
-$("#rcs").innerHTML=RB.map(([s,n,m,st])=>`<div class="rc"><div class="rs hz">${s}</div><div><b>${n}</b> · ${m}</div><p>${st}</p><div class="rm">${mem(s).map(x=>`<button class="hz" data-h="${x.c}" title="${x.p} · ${x.v}">${x.c}<small>${x.p}</small></button>`).join('')}</div></div>`).join('');
+/* bộ thủ hiện dần theo từ đã học: lấy bộ thủ và các bộ phận cấu tạo của mọi chữ HSK 1 trong các từ đã học */
+const rcsDraw=()=>{const ws=W.filter(w=>S.srs[w.h]),by=new Map(),wOf=new Map();
+ ws.forEach(w=>[...w.h].forEach(c=>{const d=CBD.get(c);if(!d)return;if(!wOf.has(c))wOf.set(c,w);
+  [...new Set([d.r,...d.p])].filter(g=>g!==c).forEach(g=>{if(!by.has(g))by.set(g,new Set());by.get(g).add(c)})}));
+ const all=new Set();CBD.forEach((d,c)=>[d.r,...d.p].forEach(g=>{if(g!==c)all.add(g)}));
+ $("#rcsInfo").innerHTML=ws.length?`Bộ thủ và bộ phận trong các chữ bạn đã học: <b>${by.size}</b>/${all.size} của từ vựng HSK 1. Học thêm từ mới thì bộ mới sẽ hiện ra. Bấm vào chữ để nghe.`:"Bạn chưa học từ nào. Hãy học từ mới ở tab Kiểm tra (Từ mới hôm nay), bộ thủ của các chữ đã học sẽ hiện ra ở đây.";
+ const list=[...by].sort((a,b)=>b[1].size-a[1].size);
+ $("#rcs").innerHTML=list.map(([g,cs])=>{const r=RN[g],n=NMD.get(g);
+  return`<div class="rc"><div class="rs hz">${g}</div><div><b>${esc(r?r[1]:n?n.h[0].toUpperCase()+n.h.slice(1):"")}</b> · ${esc(r?r[2]:n?n.v:"")}</div>${r?`<p>${r[3]}</p>`:""}<div class="rm">${[...cs].map(c=>{const w=wOf.get(c);return`<button class="hz" data-h="${c}" title="${esc(w.h)} · ${esc(w.p)} · ${esc(w.v)}">${c}<small>${esc(w.h===c?w.p:w.h)}</small></button>`}).join('')}</div></div>`}).join('')};
+rcsDraw();
 $("#rcs").onclick=e=>{const b=e.target.closest("button[data-h]");if(b)say(b.dataset.h)};
 const gEnd=(key,score,label,lowBetter)=>{S.gameDay=today();markDay();const old=S.games[key];const better=old==null||(lowBetter?score<old:score>old);if(better){S.games[key]=score;save()}
  return `<div class="qbox done"><b>${score}</b><p>${label}</p><p class="note">${better&&old!=null?"Kỷ lục mới!":`Kỷ lục: ${S.games[key]}`}</p><button class="ok" id="gAgain">Chơi lại</button></div>`};
@@ -1248,7 +1747,7 @@ const latDraw=()=>{const g=$("#bt-g");if(lt.done===6){g.innerHTML=gEnd("lat",lt.
   else{lt.lock=true;latDraw();setTimeout(()=>{lt.open=[];lt.lock=false;if(bm==="lat"&&!$("#v-bt").hidden)latDraw()},900)}}};
 
 let bm="hoc";
-const showBM=m=>{stopHunt();bm=m;document.querySelectorAll("#btM button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===m));$("#bt-hoc").hidden=m!=="hoc";$("#bt-g").hidden=m==="hoc";
+const showBM=m=>{stopHunt();bm=m;if(m==="hoc")rcsDraw();document.querySelectorAll("#btM button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===m));$("#bt-hoc").hidden=m!=="hoc";$("#bt-g").hidden=m==="hoc";
  if(m==="ghep"){if(!gh.q&&S.gh&&S.gh.q&&S.gh.i<S.gh.q.length&&S.gh.pv)gh=S.gh;gh.q&&gh.i<gh.q.length?ghDraw():ghStart()}
  else if(m==="san"){hu&&!hu.ended&&hu.t>0?huPaused():huIntro()}
  else if(m==="do"){dq.q&&dq.i<dq.q.length?doDraw():doStart()}
@@ -2041,7 +2540,7 @@ const setPyM=m=>{pyMode=m;S.pyM=m;save();document.querySelectorAll("#pyM button"
 $("#pyM").onclick=e=>{const b=e.target.closest("button");if(b)setPyM(b.dataset.p)};
 
 /* hôm nay */
-const goQuiz=(m,src)=>{mode=m;$("#modeS").value=m;S.qsrc=src;save();show("kt");setTimeout(()=>{try{$("#qbest").scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},50)};
+const goQuiz=(m,src)=>{mode=m;if($("#modeS").value!=="auto")$("#modeS").value=m;S.qsrc=src;save();show("kt");setTimeout(()=>{try{$("#qbest").scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},50)};
 const GAMES=[["lat","Lật thẻ"],["san","Săn chữ"],["do","Đố bộ"],["ghep","Ghép chữ"]];
 const drawHn=()=>{const t=today(),dueR=W.filter(w=>isDue(w.h)).length,unseen=W.filter(w=>!S.srs[w.h]).length,nl=Math.min(newLeft(),unseen);
  const gm=GAMES[t%GAMES.length],oldN=oldList().length;
@@ -2237,7 +2736,7 @@ $("#bkCancel").onclick=()=>{bkPending=null;$("#bkLoad").textContent="Khôi phụ
 /* tabs */
 const VIEWS=["hn","the","kt","th","ds","bt","np","py","st"];
 const show=v=>{if(v==="thanh")v="py";if(!VIEWS.includes(v))v="hn";if(v!=="bt")stopHunt();S.view=v;save();document.querySelectorAll("nav button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.v===v);if(b.dataset.v===v)try{const n=b.parentElement;n.scrollLeft=Math.max(0,b.offsetLeft-n.clientWidth/2+b.offsetWidth/2)}catch(e){}});VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
- if(v==="kt")newQuiz();if(v==="ds")drawList();if(v==="the")build(true);if(v==="hn")drawHn();if(v==="np"){syncNt();setNp(S.np.m)}if(v==="th")exOpen();if(v==="st"){const t=$("#stNote");if(t&&document.activeElement!==t)t.value=S.note||""}if(v==="py")setPyM(S.pyM||"bang");if(v!=="py"&&dict&&dict.active())dict.stop().catch(()=>{});if(v==="bt"&&bm==="san"&&hu&&!hu.ended)huPaused();stats()};
+ if(v==="kt")newQuiz();if(v==="ds")drawList();if(v==="the")build(true);if(v==="bt")rcsDraw();if(v==="hn")drawHn();if(v==="np"){syncNt();setNp(S.np.m)}if(v==="th")exOpen();if(v==="st"){const t=$("#stNote");if(t&&document.activeElement!==t)t.value=S.note||""}if(v==="py")setPyM(S.pyM||"bang");if(v!=="py"&&dict&&dict.active())dict.stop().catch(()=>{});if(v==="bt"&&bm==="san"&&hu&&!hu.ended)huPaused();stats()};
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
 
 const thB=$("#thBtn");thB.title="Nền: "+(window.thName||"");thB.onclick=()=>{try{thB.title="Nền: "+window.nextTheme()}catch(e){}};
