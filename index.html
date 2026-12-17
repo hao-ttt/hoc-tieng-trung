@@ -172,7 +172,7 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
       <textarea id="bkIn" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="…hoặc dán mã sao lưu vào đây" aria-label="Dán mã sao lưu"></textarea>
       <div class="ctl"><button id="bkLoad">Khôi phục</button><button id="bkCancel" hidden>Hủy</button></div>
       <div class="sofb" id="bkF"></div>
-      <p class="note" id="appVer" style="margin:8px 0 0">Phiên bản app: bản cài v56 (16/12/2026)</p>
+      <p class="note" id="appVer" style="margin:8px 0 0">Phiên bản app: bản cài v57 (16/12/2026)</p>
     </div>
     <div class="so" id="rsBox">
       <h2>Học lại từ đầu</h2>
@@ -555,7 +555,7 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
       <p class="note" style="margin:4px 0 0">Ví dụ: ngày 1 luyện lần đầu → ngày 2 đúng (ôn đúng 1/3, hẹn ngày 3) → ngày 3 đúng (2/3, hẹn ngày 4) → ngày 4 đúng (3/3, đã nắm, hẹn ngày 11) → ngày 11 đúng (hẹn ngày 26).</p>
       <h3>🧩 Các bài khác có ảnh hưởng lịch ôn không</h3>
       <ul><li><b>Kiểm tra “Tất cả từ”:</b> chỉ để luyện thêm, làm đúng không đổi lịch. Làm sai một từ đã học thì từ đó được đưa vào ôn ngay hôm nay; làm sai từ chưa học thì không ảnh hưởng gì.</li>
-      <li><b>Kiểm tra “Từ đã học lâu”:</b> đúng ngay lần đầu được cộng vào số lần đúng (giống ôn đến hạn); làm sai thì từ đó được đưa vào ôn ngay hôm nay (nếu là từ đã thuộc thì ra khỏi danh sách đã thuộc và đếm lại từ 0/3).</li>
+      <li><b>Kiểm tra “Từ đã học lâu”:</b> gồm các từ đã thuộc, chưa đến hạn, ôn lần cuối cách đây từ 3 ngày trở lên (từ vừa thuộc hôm nay chưa vào đây). Đúng ngay lần đầu được cộng vào số lần đúng (giống ôn đến hạn); làm sai thì từ đó được đưa vào ôn ngay hôm nay (nếu là từ đã thuộc thì ra khỏi danh sách đã thuộc và đếm lại từ 0/3).</li>
       <li><b>Thi thử:</b> không ảnh hưởng gì đến lịch ôn và trạng thái của từ hay ngữ pháp.</li>
       <li><b>Thẻ từ, trò chơi, phát âm, hội thoại:</b> không ảnh hưởng lịch ôn. Hội thoại mở ra khi bạn đã luyện (sắp xếp hoặc gõ) mọi điểm ngữ pháp nó dùng; máy chấm câu nói đúng khi nghe khớp từ 80% trở lên.</li></ul>
     </details>
@@ -1259,12 +1259,14 @@ document.addEventListener("keydown",e=>{if(S.view!=="the"||/INPUT|SELECT|TEXTARE
 let mode="hz2vi",Q=[],qi=0,score=0,locked=false,qWrong=[];
 const pool=()=>{const p=W.filter(inTopic);return p.length>=4?p:W};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const oldList=()=>W.filter(w=>box(w.h)>=3&&!isDue(w.h));
+/* từ đã học lâu: đã thuộc (hộp 4+), chưa đến hạn, lần ôn gần nhất cách đây ≥ OLDG ngày */
+const OLDG=3,lastRev=h=>{const e=S.srs[h];return e?e.d-IV[e.b]:0};
+const oldList=()=>W.filter(w=>box(w.h)>=4&&!isDue(w.h)&&today()-lastRev(w.h)>=OLDG);
 const qCounts=()=>{const o=$("#qsrcS").options,n={due:dueList().length,new:newList().length,old:oldList().length},L={all:"Tất cả từ",due:"Từ đến hạn",new:"Từ mới hôm nay",old:"Từ đã học lâu"};[...o].forEach(x=>x.textContent=L[x.value]+(x.value in n?` (${n[x.value]})`:""))};
 const newQuiz=()=>{if(!["all","due","new","old"].includes(S.qsrc))S.qsrc="all";const p=pool(),due=S.qsrc!=="all";const src=S.qsrc==="due"?dueList():S.qsrc==="new"?newList():S.qsrc==="old"?oldList():p;
  $("#qsrcS").value=S.qsrc;{const m=$("#modeS");let a=m.querySelector("option[value=auto]");if(S.qsrc==="due"){if(!a){a=document.createElement("option");a.value="auto";a.textContent="Ngẫu nhiên (trắc nghiệm, thanh điệu, gõ)";m.prepend(a)}m.value="auto";m.disabled=true}else{if(a)a.remove();m.disabled=false;m.value=mode}}qCounts();
- $("#qbest").textContent=due?"":`Kỷ lục ở kiểu bài này: ${S.bests[mode]||0}/10`;$("#mcRow").hidden=S.qsrc!=="new";if(S.qsrc==="new")$("#qbest").textContent="Học từ mới: buổi học chạy đến khi bạn nhớ hết mọi từ. Từ làm sai sẽ quay lại sau vài câu.";if(S.qsrc==="due")$("#qbest").textContent=`Ôn từ cũ: đi 1 vòng. Trả lời sai thì làm lại đến khi đúng (trắc nghiệm không hiện đáp án, gõ pinyin có hiện đáp án), nhưng chỉ lần đúng ngay từ đầu mới được tính. Mỗi từ được hỏi ngẫu nhiên bằng trắc nghiệm, thanh điệu hoặc gõ pinyin, thứ tự lộn xộn. Đúng tổng cộng 3 lần, trong đó có ít nhất 1 lần gõ pinyin, thì từ được đưa vào danh sách đã thuộc.`;if(S.qsrc==="old")$("#qbest").textContent="Kiểm tra các từ đã học lâu (hộp 3 trở lên, chưa đến hạn ôn). Làm sai từ nào thì từ đó được đưa vào “Ôn từ đến hạn”.";qOld=[0,0];$("#topics2").hidden=due;qDone=0;
- if(!src.length){Q=[];$("#quiz").innerHTML=`<div class="qbox done"><b class="hz">棒</b><p>${S.qsrc==="due"?"Không còn từ nào đến hạn ôn hôm nay.":S.qsrc==="old"?"Chưa có từ nào học lâu để kiểm tra. Từ sẽ xuất hiện ở đây khi lên hộp 3 trở lên.":"Đã học đủ từ mới hôm nay."}</p><button class="ok" id="toAll">Kiểm tra với tất cả từ</button></div>`;$("#toAll").onclick=()=>{S.qsrc="all";save();newQuiz()};return}
+ $("#qbest").textContent=due?"":`Kỷ lục ở kiểu bài này: ${S.bests[mode]||0}/10`;$("#mcRow").hidden=S.qsrc!=="new";if(S.qsrc==="new")$("#qbest").textContent="Học từ mới: buổi học chạy đến khi bạn nhớ hết mọi từ. Từ làm sai sẽ quay lại sau vài câu.";if(S.qsrc==="due")$("#qbest").textContent=`Ôn từ cũ: đi 1 vòng. Trả lời sai thì làm lại đến khi đúng (trắc nghiệm không hiện đáp án, gõ pinyin có hiện đáp án), nhưng chỉ lần đúng ngay từ đầu mới được tính. Mỗi từ được hỏi ngẫu nhiên bằng trắc nghiệm, thanh điệu hoặc gõ pinyin, thứ tự lộn xộn. Đúng tổng cộng 3 lần, trong đó có ít nhất 1 lần gõ pinyin, thì từ được đưa vào danh sách đã thuộc.`;if(S.qsrc==="old")$("#qbest").textContent="Kiểm tra các từ đã thuộc, chưa đến hạn và đã ôn lần cuối cách đây từ 3 ngày trở lên. Làm sai từ nào thì từ đó được đưa vào “Ôn từ đến hạn”.";qOld=[0,0];$("#topics2").hidden=due;qDone=0;
+ if(!src.length){Q=[];$("#quiz").innerHTML=`<div class="qbox done"><b class="hz">棒</b><p>${S.qsrc==="due"?"Không còn từ nào đến hạn ôn hôm nay.":S.qsrc==="old"?"Chưa có từ nào học lâu để kiểm tra. Từ đã thuộc sẽ xuất hiện ở đây sau 3 ngày kể từ lần ôn gần nhất.":"Đã học đủ từ mới hôm nay."}</p><button class="ok" id="toAll">Kiểm tra với tất cả từ</button></div>`;$("#toAll").onclick=()=>{S.qsrc="all";save();newQuiz()};return}
  qi=0;score=0;qWrong=[];
  qKnown=[];
  if(S.qsrc==="new"){sess={all:[...src],done:new Set(),fail:new Set(),queue:shuffle(src)};Q=[];sNext();drawQ();return}
