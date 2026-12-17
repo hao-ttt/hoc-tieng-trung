@@ -172,7 +172,7 @@ kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:2
       <textarea id="bkIn" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="…hoặc dán mã sao lưu vào đây" aria-label="Dán mã sao lưu"></textarea>
       <div class="ctl"><button id="bkLoad">Khôi phục</button><button id="bkCancel" hidden>Hủy</button></div>
       <div class="sofb" id="bkF"></div>
-      <p class="note" id="appVer" style="margin:8px 0 0">Phiên bản app: bản cài v57 (16/12/2026)</p>
+      <p class="note" id="appVer" style="margin:8px 0 0">Phiên bản app: bản cài v60 (23:36 17/12/2026)</p>
     </div>
     <div class="so" id="rsBox">
       <h2>Học lại từ đầu</h2>
@@ -545,14 +545,28 @@ mark.unk{background:rgba(242,183,5,.3);background:color-mix(in srgb,var(--gold,#
         <div class="skr" role="row"><span role="cell"><b>Ngày 26</b></span><span role="cell">Sai lần đầu</span><span role="cell">ra khỏi đã thuộc, về 0/3</span><span role="cell">ngày 27, ôn hằng ngày lại</span></div>
       </div>
       <h3>📐 Ngữ pháp</h3>
-      <ul><li><b>Đã học:</b> một điểm được tính là đã học khi bạn đã luyện nó ít nhất 1 lần (sắp xếp câu hoặc gõ câu), đúng hay sai đều được. Chỉ mở ra đọc thì chưa tính. Lần luyện đầu tiên hẹn ôn điểm đó vào <b>ngày mai</b>.</li>
-      <li><b>Điểm đến hạn:</b> điểm có ngày hẹn ôn là hôm nay hoặc đã qua (nhãn “cần ôn”). Nhiệm vụ “Ôn ngữ pháp đến hạn” hỏi mỗi điểm 1 câu, làm xong câu đó (đúng hay sai) thì điểm rời khỏi danh sách hôm nay.</li>
-      <li><b>Đúng ngay lần đầu vào ngày đến hạn:</b> được tính 1 lần ôn đúng. Điểm chưa nắm thì vẫn hẹn ôn lại <b>ngày mai</b>. Đúng qua 3 lần ôn ở 3 ngày khác nhau là <b>✓ đã nắm</b>, lúc đó mới giãn lịch ôn <b>7 → 15 → 30 ngày</b>.</li>
-      <li><b>Sai lần đầu ở một câu:</b> điểm đó quay về ôn lại <b>ngày mai</b> và đếm lại từ đầu, kể cả điểm đã nắm. Xếp hay gõ lại cho đúng sau đó thì không được tính.</li>
-      <li><b>Luyện thêm khi chưa đến hạn:</b> đúng thì lịch không đổi; sai lần đầu thì điểm đó được hẹn ôn ngày mai.</li></ul>
-      <ul><li><b>Luyện “Các điểm đã học”:</b> lấy câu từ mọi điểm đã học, ưu tiên điểm đến hạn, rồi điểm chưa luyện, điểm đang luyện; điểm đã nắm ít được hỏi nhất.</li>
+      <ul><li><b>Nhãn trạng thái mỗi điểm:</b> <i>chưa luyện</i> = chưa làm câu nào; <i>cần ôn</i> = đến hạn ôn hôm nay; <i>đang luyện · ôn đúng x/3</i> = đã học, đã qua x lần ôn đúng; <i>✓ đã nắm</i> = đủ 3/3.</li>
+      <li><b>Đã học:</b> một điểm được tính là đã học khi bạn đã luyện nó ít nhất 1 lần (sắp xếp câu hoặc gõ câu), đúng hay sai đều được. Chỉ mở ra đọc thì chưa tính. Lần luyện đầu tiên chưa được tính ôn đúng: nhãn là 0/3 và điểm được hẹn ôn <b>ngày mai</b>.</li>
+      <li><b>Điểm đến hạn:</b> điểm có ngày hẹn ôn là hôm nay hoặc đã qua (nhãn “cần ôn”). Điểm đang luyện thì ngày nào cũng đến hạn. Nhiệm vụ “Ôn ngữ pháp đến hạn” hỏi mỗi điểm 1 câu, làm xong câu đó (đúng hay sai) thì điểm rời khỏi danh sách hôm nay.</li>
+      <li><b>Một lần “ôn đúng”:</b> vào ngày điểm đó đến hạn, làm đúng <b>ngay lần đầu</b> một câu của điểm đó (sắp xếp hay gõ đều được). Mỗi ngày tính tối đa 1 lần; luyện thêm trong cùng ngày không cộng. Khác từ vựng, ngữ pháp không bắt buộc phải có lần gõ.</li>
+      <li><b>Đã nắm:</b> đủ 3 lần ôn đúng ở 3 ngày khác nhau thì thành <b>✓ đã nắm</b>. Chỉ lúc này lịch ôn mới giãn ra <b>7 → 15 → 30 ngày</b>, sau đó cứ 30 ngày ôn một lần.</li>
+      <li><b>Điểm đang luyện mà sai lần đầu:</b> <b>không bị đếm lại</b>, số lần ôn đúng giữ nguyên, chỉ là lần đó không được tính và điểm hẹn ôn lại <b>ngày mai</b>. Xếp hay gõ lại cho đúng sau đó cũng không được tính.</li>
+      <li><b>Điểm đã nắm đến hạn mà sai lần đầu:</b> mất nhãn đã nắm, về <b>0/3</b> và ôn lại <b>hằng ngày</b> cho đến khi đủ 3 lần ôn đúng.</li>
+      <li><b>Luyện thêm khi chưa đến hạn:</b> làm đúng thì không cộng, lịch giữ nguyên. Làm sai: điểm đang luyện không bị trừ số lần đúng, chỉ hẹn ôn <b>ngày mai</b>; điểm đã nắm thì <b>không ảnh hưởng gì</b>, vẫn giữ nhãn và lịch ôn cũ.</li></ul>
+      <p style="margin:6px 0 4px"><b>Ví dụ một điểm ngữ pháp luyện lần đầu hôm nay (ngày 0):</b></p>
+      <div class="sktbl skex" role="table" aria-label="Ví dụ lịch ôn một điểm ngữ pháp">
+        <div class="skr skh" role="row"><span role="columnheader">Ngày</span><span role="columnheader">Kết quả</span><span role="columnheader">Nhãn</span><span role="columnheader">Hẹn ôn</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 0</b></span><span role="cell">Luyện lần đầu (đúng hay sai)</span><span role="cell">ôn đúng 0/3</span><span role="cell">ngày 1</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 0</b></span><span role="cell">Luyện thêm, đúng</span><span role="cell">không tính, vẫn 0/3</span><span role="cell">ngày 1</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 1</b></span><span role="cell">Sắp xếp, đúng ngay</span><span role="cell">ôn đúng 1/3</span><span role="cell">ngày 2</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 2</b></span><span role="cell">Gõ câu, đúng ngay</span><span role="cell">ôn đúng 2/3</span><span role="cell">ngày 3</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 3</b></span><span role="cell">Sắp xếp, sai, xếp lại mới đúng</span><span role="cell">không tính, vẫn 2/3</span><span role="cell">ngày 4</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 4</b></span><span role="cell">Gõ câu, đúng ngay</span><span role="cell">✓ đã nắm (3/3)</span><span role="cell">ngày 11 (sau 7 ngày)</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 11</b></span><span role="cell">Đúng ngay</span><span role="cell">vẫn đã nắm</span><span role="cell">ngày 26 (sau 15 ngày)</span></div>
+        <div class="skr" role="row"><span role="cell"><b>Ngày 26</b></span><span role="cell">Sai lần đầu</span><span role="cell">mất đã nắm, về 0/3</span><span role="cell">ngày 27, ôn hằng ngày lại</span></div>
+      </div>
+      <ul><li><b>Luyện “Các điểm đã học”:</b> lấy câu từ mọi điểm đã học, ưu tiên điểm đến hạn, rồi điểm đang luyện; điểm đã nắm ít được hỏi nhất.</li>
       <li><b>Luyện gõ mẫu câu:</b> từ nào trong câu bạn chưa học thì có gợi ý pinyin và nghĩa (không hiện chữ Hán).</li></ul>
-      <p class="note" style="margin:4px 0 0">Ví dụ: ngày 1 luyện lần đầu → ngày 2 đúng (ôn đúng 1/3, hẹn ngày 3) → ngày 3 đúng (2/3, hẹn ngày 4) → ngày 4 đúng (3/3, đã nắm, hẹn ngày 11) → ngày 11 đúng (hẹn ngày 26).</p>
       <h3>🧩 Các bài khác có ảnh hưởng lịch ôn không</h3>
       <ul><li><b>Kiểm tra “Tất cả từ”:</b> chỉ để luyện thêm, làm đúng không đổi lịch. Làm sai một từ đã học thì từ đó được đưa vào ôn ngay hôm nay; làm sai từ chưa học thì không ảnh hưởng gì.</li>
       <li><b>Kiểm tra “Từ đã học lâu”:</b> gồm các từ đã thuộc, chưa đến hạn, ôn lần cuối cách đây từ 3 ngày trở lên (từ vừa thuộc hôm nay chưa vào đây). Đúng ngay lần đầu được cộng vào số lần đúng (giống ôn đến hạn); làm sai thì từ đó được đưa vào ôn ngay hôm nay (nếu là từ đã thuộc thì ra khỏi danh sách đã thuộc và đếm lại từ 0/3).</li>
@@ -1466,7 +1480,8 @@ const gpMark=i=>{S.gpl[i]=today();S.gpDay=today();markDay()};
 const gHit=i=>{const e=S.gs[i];if(!e)S.gs[i]={b:1,d:today()+1};else if(e.d<=today()){const b=Math.min(e.b+1,IV.length-1);S.gs[i]={b,d:today()+(b>=4?IV[b]:1)}}gpMark(i);save()};
 /* chuyển lịch cũ (trước 17/12/2026): điểm chưa nắm từng được giãn 2–4 ngày; nay ôn lại ngay ngày sau lần luyện gần nhất */
 if(!S.gmig17){Object.entries(S.gs).forEach(([k,e])=>{if(e.b>=2&&e.b<4){const nd=(S.gpl[k]!=null?S.gpl[k]:today()-1)+1;if(e.d>nd)e.d=Math.max(nd,0)}});S.gmig17=1}
-const gMiss=i=>{S.gs[i]={b:1,d:today()+1};gpMark(i);save()};
+/* sai lần đầu: đang luyện giữ số lần đúng, hẹn ôn mai; đã nắm: đến hạn mà sai thì về 0/3, luyện thêm khi chưa đến hạn thì không ảnh hưởng */
+const gMiss=i=>{const e=S.gs[i],t=today();if(!e||(e.b>=4&&e.d<=t))S.gs[i]={b:1,d:t+1};else if(e.b<4)e.d=t+1;gpMark(i);save()};
 const badge=i=>{const e=S.gs[i];return!e?'<span class="st l">chưa luyện</span>':gpDue(i)?'<span class="st d">cần ôn</span>':e.b>=4?'<span class="st k">✓ đã nắm</span>':`<span class="st l">đang luyện · ôn đúng ${e.b-1}/3</span>`};
 const npChips=()=>{$("#npG").innerHTML=[["all","Tất cả"],...Object.entries(GRP)].map(([k,n])=>`<button data-g="${k}" aria-pressed="${S.np.grp===k}">${n} (${k==="all"?GPT.length:GPT.filter(p=>p.g===k).length})</button>`).join('')};
 const renderGram=()=>{const q=strip($("#npQ").value.trim());
@@ -2629,7 +2644,7 @@ const drawHn=()=>{const t=today(),dueR=W.filter(w=>isDue(w.h)).length,unseen=W.f
   (()=>{const L=learnedPts(),D=duePts();
    if(!L.length)return{ok:false,h:"Luyện ngữ pháp",p:`Bạn chưa luyện điểm ngữ pháp nào.<span class="dt"> Hãy đọc một điểm ở mục Học rồi bấm “Luyện sắp xếp điểm này”. Điểm nào đã luyện sẽ được tự động hẹn ôn lại.</span>`,b:"Học ngữ pháp",go:()=>{S.np.m="hoc";save();show("np")}};
    if(!D.length)return{ok:true,h:"Ôn ngữ pháp đến hạn",p:`Không còn điểm ngữ pháp nào đến hạn ôn hôm nay. Đã nắm ${L.filter(gpOk).length}/${L.length} điểm đã học.`};
-   return{ok:false,h:"Ôn ngữ pháp đến hạn",p:`Còn ${D.length} điểm ngữ pháp đến hạn ôn.<span class="dt"> Luyện đúng ngay lần đầu thì được tính 1 lần ôn đúng (đủ 3 lần ở 3 ngày là đã nắm, mới giãn lịch); sai thì đếm lại từ đầu và ôn lại ngày mai.</span>`,b:"Ôn ngay",go:()=>{S.np.sel="due";S.np.m="sx";save();show("np")}}})(),
+   return{ok:false,h:"Ôn ngữ pháp đến hạn",p:`Còn ${D.length} điểm ngữ pháp đến hạn ôn.<span class="dt"> Luyện đúng ngay lần đầu thì được tính 1 lần ôn đúng (đủ 3 lần ở 3 ngày là đã nắm, mới giãn lịch); sai thì không bị trừ, chỉ hẹn ôn lại ngày mai; riêng điểm đã nắm mà sai thì về 0/3.</span>`,b:"Ôn ngay",go:()=>{S.np.sel="due";S.np.m="sx";save();show("np")}}})(),
   (()=>{const nL=prPool().length;return nL||S.pronDay===t?null:{ok:false,h:"Luyện phát âm",p:`Hãy học từ mới trước.<span class="dt"> Luyện phát âm dùng các từ bạn đã học.</span>`,b:"Học từ mới",go:()=>goQuiz("mix","new")}})()||{ok:S.pronDay===t,h:"Luyện phát âm",p:S.pronDay===t?"Đã luyện phát âm hôm nay.":`Đọc to ${Math.min(10,prPool().length)} từ đã học.<span class="dt">${dict?" Máy sẽ nghe và chấm.":dictSt==="pending"?"":" Ở đây không có micro nên tự đọc theo."}</span>`,b:"Luyện ngay",go:()=>{S.pyM="luyen";save();show("py")}},
   /* thi thử hằng tuần: chỉ hiện thứ bảy, chủ nhật và khi đã bắt đầu học */
   ...(()=>{const dw=new Date().getDay();if(dw!==6&&dw!==0)return[];if(!Object.keys(S.srs||{}).length)return[];
